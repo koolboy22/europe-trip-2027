@@ -2597,7 +2597,31 @@
       alert("단톡방 공유용 요약 텍스트가 클립보드에 복사되었습니다!");
     }
 
+    let currentActiveTab = "map-section";
+    let pendingScrollRestore = null;
+
+    function saveScrollPos() {
+      if (!appInitialized || pendingScrollRestore !== null) return;
+      try {
+        sessionStorage.setItem("europeTrip_scroll", JSON.stringify({
+          tab: currentActiveTab,
+          y: Math.round(window.scrollY || 0)
+        }));
+      } catch (e) {}
+    }
+
+    let scrollSaveTimer = null;
+    window.addEventListener("wheel", () => { pendingScrollRestore = null; }, { passive: true });
+    window.addEventListener("touchstart", () => { pendingScrollRestore = null; }, { passive: true });
+    window.addEventListener("scroll", () => {
+      if (!appInitialized) return;
+      if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+      scrollSaveTimer = setTimeout(saveScrollPos, 120);
+    }, { passive: true });
+    window.addEventListener("pagehide", saveScrollPos);
+
     function switchMainTab(tabId, skipScroll) {
+      currentActiveTab = tabId;
       document.querySelectorAll(".main-tab-section").forEach(sec => {
         if (sec.id === tabId) {
           sec.classList.remove("hidden");
@@ -2644,6 +2668,7 @@
         setTimeout(() => budgetChartInstance.resize(), 60);
       }
       if (!skipScroll) {
+        pendingScrollRestore = null;
         const mainEl = document.querySelector("main");
         if (mainEl) {
           window.scrollTo({ top: Math.max(0, mainEl.offsetTop - 72), behavior: "smooth" });
@@ -2973,11 +2998,30 @@
       loadFeedback();
       const hashId = (window.location.hash || "").replace("#", "");
       let savedTab = "";
-      try { savedTab = localStorage.getItem("europeTrip_activeTab") || ""; } catch (e) {}
+      let savedScroll = null;
+      try {
+        savedTab = localStorage.getItem("europeTrip_activeTab") || "";
+        const rawScroll = sessionStorage.getItem("europeTrip_scroll");
+        if (rawScroll) savedScroll = JSON.parse(rawScroll);
+      } catch (e) {}
       const initialTab = [hashId, savedTab].find(
         id => id && document.getElementById(id)?.classList.contains("main-tab-section")
-      );
-      switchMainTab(initialTab || "map-section", true);
+      ) || "map-section";
+      switchMainTab(initialTab, true);
+
+      if (savedScroll && savedScroll.tab === initialTab && savedScroll.y > 0) {
+        pendingScrollRestore = savedScroll.y;
+        const applyScroll = () => {
+          if (pendingScrollRestore != null) {
+            window.scrollTo(0, pendingScrollRestore);
+          }
+        };
+        requestAnimationFrame(() => {
+          applyScroll();
+          setTimeout(applyScroll, 250);
+          setTimeout(() => { applyScroll(); pendingScrollRestore = null; }, 800);
+        });
+      }
     }
 
     window.addEventListener("hashchange", () => {
