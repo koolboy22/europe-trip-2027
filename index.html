@@ -2199,13 +2199,20 @@
         renderDayRouteTabs();
       }
       if (Array.isArray(data.custom_places) && data.custom_places.length > 0) {
+        const DEPRECATED_PLACE_NAMES = new Set([
+          "칸티나 (Kantýna) / 우 플레쿠 (U Fleků)",
+          "구시가지 (Staré Město) / 공화국 광장 인근",
+          "빈 4구 비덴 (Wieden, 중앙역~시내 사이)",
+          "슐라트밍 외곽 / 람자우 (Ramsau) — Sommercard 포함",
+          "뮌헨 중앙역 인근 / 하이드하우젠 (Haidhausen)"
+        ]);
         const normalizeCategory = (cat) => {
           if (cat === "마트") return "마트/시장";
           if (cat === "맛집") return "식당";
           return cat || "식당";
         };
         const mergedPlaces = data.custom_places
-          .filter(p => p.base !== "돌로미티")
+          .filter(p => p.base !== "돌로미티" && !DEPRECATED_PLACE_NAMES.has(p.name))
           .map(p => {
             const meta = DEFAULT_PLACE_META[p.name] || {};
             return {
