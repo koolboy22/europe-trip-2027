@@ -2630,6 +2630,13 @@
         }
       });
 
+      try {
+        localStorage.setItem("europeTrip_activeTab", tabId);
+        if (window.location.hash !== "#" + tabId) {
+          history.replaceState(null, "", "#" + tabId);
+        }
+      } catch (e) {}
+
       if (tabId === "map-section" && typeof mapInstance !== "undefined" && mapInstance) {
         setTimeout(() => mapInstance.invalidateSize(), 60);
       }
@@ -2965,12 +2972,20 @@
       fetchLiveFx(false);
       loadFeedback();
       const hashId = (window.location.hash || "").replace("#", "");
+      let savedTab = "";
+      try { savedTab = localStorage.getItem("europeTrip_activeTab") || ""; } catch (e) {}
+      const initialTab = [hashId, savedTab].find(
+        id => id && document.getElementById(id)?.classList.contains("main-tab-section")
+      );
+      switchMainTab(initialTab || "map-section", true);
+    }
+
+    window.addEventListener("hashchange", () => {
+      const hashId = (window.location.hash || "").replace("#", "");
       if (hashId && document.getElementById(hashId)?.classList.contains("main-tab-section")) {
         switchMainTab(hashId, true);
-      } else {
-        switchMainTab("map-section", true);
       }
-    }
+    });
 
     async function checkAuth() {
       const gate = document.getElementById("auth-gate");
