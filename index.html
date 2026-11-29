@@ -2203,8 +2203,18 @@
             };
           });
         const existingNames = new Set(mergedPlaces.map(p => p.name));
+        const defaultIndexMap = new Map(PLACES_DATA.map((p, i) => [p.name, i]));
+        const BASE_ORDER = { "프라하": 1, "빈": 2, "슐라트밍": 3, "뮌헨": 4 };
         const newDefaults = PLACES_DATA.filter(p => !existingNames.has(p.name));
-        PLACES_DATA.splice(0, PLACES_DATA.length, ...mergedPlaces, ...newDefaults);
+        const combined = [...mergedPlaces, ...newDefaults].sort((a, b) => {
+          const ba = BASE_ORDER[a.base] || 99;
+          const bb = BASE_ORDER[b.base] || 99;
+          if (ba !== bb) return ba - bb;
+          const ia = defaultIndexMap.has(a.name) ? defaultIndexMap.get(a.name) : 9999;
+          const ib = defaultIndexMap.has(b.name) ? defaultIndexMap.get(b.name) : 9999;
+          return ia - ib;
+        });
+        PLACES_DATA.splice(0, PLACES_DATA.length, ...combined);
         renderPlaces(currentPlaceFilter || "ALL");
       }
       renderPolls();
