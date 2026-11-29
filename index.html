@@ -150,8 +150,8 @@
         </div>
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
           <div class="font-mono-tech text-[10px] font-semibold text-slate-500 uppercase tracking-wider">ESTIMATED BUDGET</div>
-          <div class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1">총 €11,054 (1인 €2,211)</div>
-          <div class="text-xs text-slate-600 mt-1">실조회 숙소 14박(€4,589) · 옵션 1 기준 · 항공 별도</div>
+          <div class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1">총 €11,889 (1인 €2,378)</div>
+          <div class="text-xs text-slate-600 mt-1">실조회 숙소(€4,589) · 맛집 점심 현실 반영 · 항공 별도</div>
         </div>
       </div>
     </div>
@@ -714,10 +714,10 @@
           </div>
           <div class="mt-4 text-center">
             <div class="text-xs text-slate-500">현재 시뮬레이션 합계 (5인)</div>
-            <div id="sim-total-krw" class="text-2xl font-extrabold text-slate-900 mt-0.5">약 1,713만원 (€11,054)</div>
-            <div id="sim-per-person" class="text-xs font-semibold text-blue-600 mt-0.5">1인당 약 343만원 (€2,211)</div>
+            <div id="sim-total-krw" class="text-2xl font-extrabold text-slate-900 mt-0.5">약 1,843만원 (€11,889)</div>
+            <div id="sim-per-person" class="text-xs font-semibold text-blue-600 mt-0.5">1인당 약 369만원 (€2,378)</div>
             <div id="sim-status-badge" class="mt-2 inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-              목표 1,600만원 대비 +113만원
+              목표 1,600만원 대비 +243만원
             </div>
           </div>
         </div>
@@ -2089,8 +2089,8 @@
 
       let lodging = 4589;
       let transport = 1650;
-      let food = 3915;
-      let tickets = 900;
+      let food = 4590;
+      let tickets = 1060;
 
       if (document.getElementById("opt-dinner-modest").checked) food -= 300;
       if (document.getElementById("opt-early-train").checked) transport -= 180;
@@ -2118,8 +2118,8 @@
       const rows = [
         { cat: "🏠 숙소 (14박 실조회)", desc: "프라하 €1,200(4박·도시세포함) + 빈 €1,066(3박) + 슐라트밍 €1,488(4박·카드포함) + 뮌헨 €835(3박)", eur: lodging },
         { cat: "🚆 교통", desc: "알프스 9인승 밴 4일(€800) + 장거리 기차 2구간(€350) + 뮌헨 바이에른 티켓·시내(€250) + 공항(€90) + 빈 24시간권(€85) + 프라하(€75) · 슐라트밍 케이블카 무료", eur: transport },
-        { cat: "🍽️ 식비", desc: "맛집 디너 4회(€1,275) + 장보기 저녁 9회(€810) + 점심 13회(€975) + 아침(€455) + 맥주·커피·간식(€400)", eur: food },
-        { cat: "🎟️ 입장료·투어 (옵션 1)", desc: "ÖBB 바하우 콤비 티켓(€440) + 프라하 성 서킷 B·블타바 크루즈(€160, 맥주 스파 제외) + 노이슈반슈타인(€135) + 쇤브룬(€125) + 파르트나흐 협곡(€40)", eur: tickets }
+        { cat: "🍽️ 식비 (현실 반영)", desc: "맛집 디너 4회(€1,275) + D5 호이리게(€200) + 장보기 저녁 8회(€720) + 맛집·산장 점심 14회(€1,540) + 아침(€455) + 카페·간식(€400)", eur: food },
+        { cat: "🎟️ 입장료·투어 (옵션 1)", desc: "ÖBB 바하우 콤비(€440) + 프라하 성·크루즈(€175) + 쇤브룬 Grand(€160) + 노이슈반슈타인(€135) + 아드몬트 도서관(€100) + 파르트나흐(€50)", eur: tickets }
       ];
 
       document.getElementById("budget-tbody").innerHTML = rows.map(r => `
