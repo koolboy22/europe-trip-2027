@@ -1407,7 +1407,7 @@
       { base: "뮌헨", category: "마트", typeBadge: "🛒 마트·시장", name: "뮌헨 마트 (REWE / 중앙역 EDEKA)", desc: "D11~D14 평일(화~금) 체류라 휴무 걱정 없이 편하게 장보기 가능! 화이트 소시지, 프레첼, 바이에른 병맥주 구매.", tip: "중앙역 지하 EDEKA는 밤 11시까지 영업해 늦은 귀가 시에도 유용합니다.", mapUrl: "https://www.google.com/maps/search/?api=1&query=EDEKA+Hauptbahnhof+Munich", imgUrl: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80" },
       { base: "뮌헨", category: "숙소", typeBadge: "🏠 10/5~8 (3박 · €835)", name: "BeckHomes 신축 3BR (125㎡ · 싱글 6개)", desc: "U-Bahn 도보 2분(중앙역 5~7분), 125㎡ 넓은 공간에 싱글 침대 6개(5명 전원 독립침대), 엘리베이터·무료주차·짐보관 가능. 슈퍼호스트(누적 507후기/★4.79).", tip: "27/9/5까지 무료취소. 침실 유리벽+커튼 구획·욕실 1개 및 흡연/셀프체크인 여부 호스트 사전 확인 권장.", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sendling-Westpark+Munich", webUrl: "https://www.airbnb.co.kr/rooms/1811780675374679220?adults=5&check_in=2027-10-05&check_out=2027-10-08", imgUrl: "https://images.unsplash.com/photo-1595867818082-083862f3d630?auto=format&fit=crop&w=900&q=80" }
     ];
-    const DEFAULT_PLACE_META = Object.fromEntries(PLACES_DATA.map(p => [p.name, { imgUrl: p.imgUrl, signatureMenu: p.signatureMenu, menuImgUrl: p.menuImgUrl, orderGuide: p.orderGuide }]));
+    const DEFAULT_PLACE_META = Object.fromEntries(PLACES_DATA.map(p => [p.name, { typeBadge: p.typeBadge, desc: p.desc, tip: p.tip, imgUrl: p.imgUrl, signatureMenu: p.signatureMenu, menuImgUrl: p.menuImgUrl, orderGuide: p.orderGuide }]));
 
     const POLL_CONFIG = [
       {
@@ -2197,6 +2197,9 @@
             const meta = DEFAULT_PLACE_META[p.name] || {};
             return {
               ...p,
+              typeBadge: meta.typeBadge || p.typeBadge || "",
+              desc: meta.desc || p.desc || "",
+              tip: meta.tip || p.tip || "",
               imgUrl: p.imgUrl || meta.imgUrl || "",
               signatureMenu: p.signatureMenu || meta.signatureMenu || "",
               menuImgUrl: p.menuImgUrl || meta.menuImgUrl || "",
