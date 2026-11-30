@@ -150,8 +150,8 @@
         </div>
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
           <div class="font-mono-tech text-[10px] font-semibold text-slate-500 uppercase tracking-wider">ESTIMATED BUDGET</div>
-          <div class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1">총 €11,409 (1인 €2,282)</div>
-          <div class="text-xs text-slate-600 mt-1">실조회 숙소(€4,589) · 점심 6회 도시락 반영(-€480) · 항공 별도</div>
+          <div class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-1">총 €11,709 (1인 €2,342)</div>
+          <div class="text-xs text-slate-600 mt-1">실조회 숙소(€4,589) · Sixt 9인승 밴(€1,100) · 도시락 6회 반영 · 항공 별도</div>
         </div>
       </div>
     </div>
@@ -537,7 +537,7 @@
 
         <div class="bg-white rounded-xl border border-teal-100 px-4 py-2.5 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
           <span><b>🚐 9인승 밴 렌트 동선 (역방향):</b> 빈 중앙역/공항 픽업 → 슐라트밍 4박 → 잘츠부르크 공항(SZG)/중앙역 오스트리아 국내 편도 반납 <span class="text-slate-500">(공항↔역 버스 2번 16~20분 / 택시 €15~20)</span></span>
-          <span class="font-bold text-teal-800">총 주행 약 730~750km (D9 원정 255km 포함) · 예상 렌트+유류비 총 €620~990</span>
+          <span class="font-bold text-teal-800">총 주행 약 700~750km (D9 원정 255km 포함) · Sixt 벤츠 비토 투어러(WVAR 9인승 오토·완전자차) €907 + 주유·통행료·추가운전자 = 총 €1,100</span>
         </div>
 
         <div class="bg-white rounded-xl border border-teal-100 p-4 text-xs space-y-2">
@@ -713,11 +713,11 @@
             <canvas id="budgetChart"></canvas>
           </div>
           <div class="mt-4 text-center">
-            <div class="text-xs text-slate-500">현재 시뮬레이션 합계 (5인 · 점심 6회 도시락 기본 반영)</div>
-            <div id="sim-total-krw" class="text-2xl font-extrabold text-slate-900 mt-0.5">약 1,768만원 (€11,409)</div>
-            <div id="sim-per-person" class="text-xs font-semibold text-blue-600 mt-0.5">1인당 약 354만원 (€2,282)</div>
+            <div class="text-xs text-slate-500">현재 시뮬레이션 합계 (5인 · Sixt 9인승 밴 실조회 &amp; 점심 6회 도시락 반영)</div>
+            <div id="sim-total-krw" class="text-2xl font-extrabold text-slate-900 mt-0.5">약 1,815만원 (€11,709)</div>
+            <div id="sim-per-person" class="text-xs font-semibold text-blue-600 mt-0.5">1인당 약 363만원 (€2,342)</div>
             <div id="sim-status-badge" class="mt-2 inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
-              목표 1,600만원 대비 +168만원
+              목표 1,600만원 대비 +215만원
             </div>
           </div>
         </div>
@@ -1128,8 +1128,8 @@
               <tr>
                 <td class="py-2 px-3 font-bold text-teal-300 whitespace-nowrap">D7 (10/1 금)<br/>빈→슐라트밍</td>
                 <td class="py-2 px-3">🚐 9인승 밴·도서관</td>
-                <td class="py-2 px-3"><b>빈 중앙역 9인승 밴(08:30) · 아드몬트 도서관 · 데어 캄퍼</b><br/><span class="text-[11px] text-slate-400">렌트카는 출발 3~4개월 전 예약</span></td>
-                <td class="py-2 px-3">빈 중앙역 픽업→잘츠부르크 반납 · 아드몬트 도서관(+43 3613 2312) · 데어 캄퍼(+43 3613 36700)</td>
+                <td class="py-2 px-3"><b>Sixt 벤츠 비토 투어러 (WVAR · 9인승/캐리어6 · 오토)</b><br/><span class="text-[11px] text-slate-400">27.10.01~10.05 (4일) 실조회 €907.22 (완전자차·무료취소)</span></td>
+                <td class="py-2 px-3">빈 중앙역 픽업 → 잘츠부르크(RadissonBlu/중앙역) 반납 · 아드몬트(+43 3613 2312) · 데어 캄퍼(+43 3613 36700)</td>
                 <td class="py-2 px-3 whitespace-nowrap space-x-1">
                   <a href="https://www.sixt.com/car-rental/austria/vienna/vienna-main-train-station/" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-orange-600 hover:bg-orange-500 text-white font-bold">Sixt ↗</a>
                   <a href="https://www.stiftadmont.at/en/" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded bg-teal-600 hover:bg-teal-500 text-white font-bold">아드몬트 ↗</a>
@@ -1519,7 +1519,7 @@
         transport: "🚐 9인승 밴 픽업 & 드라이브 (약 3시간 20분, 288km)", trek: "가벼운 마을 산책", dinner: "🛒 슐라트밍 마트(BILLA/SPAR) 장보기 & 별채 BBQ",
         meals: { b: "빈 숙소 조식", l: "아드몬트 ‘슈티프츠켈러 아드몬트’ 또는 ‘데어 캄퍼’ (전통 오스트리아 식당)", d: "🛒 슐라트밍 샬레 웨버 BBQ 바비큐 (소고기 등심·돼지 목살·치즈 소시지·와인)" },
         timeline: [
-          { time: "08:30~09:30", act: "🚐 빈 중앙역 <a href=\"https://www.sixt.com/car-rental/austria/vienna/vienna-main-train-station/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Sixt 빈 중앙역점 ↗</a> / <a href=\"https://www.europcar.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Europcar ↗</a> 9인승 밴 조기 픽업·검차·5인 대형 캐리어 적재 (운전자 2명 등록 필수 · 잘츠부르크 편도 반납 · 비녜트 확인)" },
+          { time: "08:30~09:30", act: "🚐 빈 중앙역 <a href=\"https://www.sixt.com/car-rental/austria/vienna/vienna-main-train-station/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Sixt 빈 중앙역점 ↗</a> 9인승 밴 픽업 (실조회: <b>Mercedes-Benz Vito Tourer WVAR 9인승/캐리어6 오토 · 완전자차·무제한주행·무료취소 €907.22</b> · 잘츠부르크 Centre/RadissonBlu 편도 반납 · 운전자 2명 등록)" },
           { time: "09:30~12:00", act: "빈 → 아드몬트 드라이브 (약 2시간 30분 · 휴게소 1회 포함)" },
           { time: "12:00~14:30", act: "세계 최대 바로크 도서관 ‘아드몬트 수도원’(<a href=\"https://www.stiftadmont.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">stiftadmont.at 안내 ↗</a>) 여유 관람(1시간) & ‘슈티프츠켈러 아드몬트’ 또는 평점 1위 ‘데어 캄퍼(★4.7)’ 점심(1시간 15분)" },
           { time: "14:30~15:30", act: "아드몬트 → 슐라트밍(Schladming) 드라이브 이동 (약 50분, 총 288km)" },
@@ -1576,7 +1576,7 @@
         transport: "🚐 9인승 밴 (1h 15m, 90km) → 🚆 기차 (1.5시간)", trek: "도보 산책 (뮌헨 구시가지 3km)", dinner: "🛒 뮌헨 마트(REWE/EDEKA) 장보기 & 숙소 만찬",
         meals: { b: "슐라트밍 숙소 조식", l: "1순위: 뮌헨 빅투알리엔 시장 비어가든(레버케제·소시지·생맥주 · 유지!) / 옵션: 슈나이더 브로이하우스", d: "숙소 만찬 (바이에른 화이트 소시지·구이용 고기·생맥주)" },
         timeline: [
-          { time: "08:45~10:30", act: "슐라트밍 체크아웃 → 주유 → 잘츠부르크 공항(SZG) 또는 중앙역 렌트카 지점 이동 및 9인승 밴 국내 편도 반납 (약 1시간 15분, 90km · 검수 및 중앙역 이동 여유 확보!)" },
+          { time: "08:45~10:30", act: "슐라트밍 체크아웃 → 주유 → 잘츠부르크 Sixt 지점(Salzburg Centre/RadissonBlu 또는 중앙역 · 일행 4명+짐은 중앙역 먼저 하차 시 편리!) 9인승 밴 국내 편도 반납 (약 1시간 15분, 90km · 픽업 시각에 맞춰 09:30~10:00 전 반납)" },
           { time: "11:30~13:05", act: "🚆 잘츠부르크 중앙역 → 뮌헨 중앙역(München Hbf) 직통 기차 이동 (<a href=\"https://www.oebb.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">ÖBB ↗</a> / <a href=\"https://int.bahn.de/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">DB 독일철도 ↗</a> 약 1시간 30분 · 넉넉한 환승으로 스트레스 제로)" },
           { time: "13:20~15:15", act: "🍽️ [D11 점심] 숙소 짐 보관 후 마리엔 광장(신시청사 인형시계) & <b>빅투알리엔 시장(Viktualienmarkt)</b> 야외 비어가든 점심(레버케제·브라트부어스트·프레첼 + 뮌헨 첫 생맥주 · 우천 시 대안: <a href=\"https://www.schneider-brauhaus.de/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Schneider Bräuhaus ↗</a>)" },
           { time: "15:30~17:30", act: "🛒 숙소 체크인·휴식 후 REWE/중앙역 EDEKA 장보기(저녁 2회+아침 3회 + <b>D12·D13 퓌센·가르미슈 도시락용 빵·햄·치즈·과일</b>) — 아우구스티너 헬레스·테게른제어 헬·뉘른베르거 소시지·바이스부어스트·달콤 머스터드·목살 스테이크·오바츠다·달마이어 커피" },
@@ -2363,7 +2363,7 @@
       document.getElementById("fx-rate-label").textContent = fx.toLocaleString() + "원";
 
       let lodging = 4589;
-      let transport = 1650;
+      let transport = 1950;
       let food = 4110;
       let tickets = 1060;
 
@@ -2397,7 +2397,7 @@
 
       const rows = [
         { cat: "🏠 숙소 (14박 실조회)", desc: "프라하 €1,200(4박·도시세포함) + 빈 €1,066(3박) + 슐라트밍 €1,488(4박·카드포함) + 뮌헨 €835(3박)", eur: lodging },
-        { cat: "🚆 교통", desc: "알프스 9인승 밴 4일(€800) + 장거리 기차 2구간(€350) + 뮌헨 바이에른 티켓·시내(€250) + 공항(€90) + 빈 24시간권(€85) + 프라하(€75) · 슐라트밍 케이블카 무료", eur: transport },
+        { cat: "🚆 교통 (Sixt 실조회 반영)", desc: "Sixt 벤츠 비토 투어러 WVAR 9인승 오토 4일(완전자차·무료취소 €907 + 주유·그로스글로크너 통행료·추가운전자 = €1,100) + 장거리 기차 2구간(€350) + 바이에른 티켓·시내(€250) + 공항(€90) + 빈(€85) + 프라하(€75)", eur: transport },
         { cat: "🍽️ 식비 (1안 도시락 6회 반영)", desc: `맛집 디너 4회(€1,275) + D5 호이리게(€200) + 장보기 저녁 8회(€720) + ${lunchDesc} + 아침(€455) + 카페·간식(€400)`, eur: food },
         { cat: "🎟️ 입장료·투어 (옵션 1)", desc: "ÖBB 바하우 콤비(€440) + 프라하 성·크루즈(€175) + 쇤브룬 Grand(€160) + 노이슈반슈타인(€135) + 아드몬트 도서관(€100) + 파르트나흐(€50)", eur: tickets }
       ];
