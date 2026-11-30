@@ -1970,8 +1970,15 @@
     }
 
     function jumpToDayMap(dayKey) {
-      document.getElementById("map-section").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => selectRouteDay(dayKey), 250);
+      switchMainTab("map-section", true);
+      setTimeout(() => {
+        if (mapInstance) mapInstance.invalidateSize();
+        selectRouteDay(dayKey);
+        const mapSec = document.getElementById("map-section");
+        if (mapSec) {
+          window.scrollTo({ top: Math.max(0, mapSec.offsetTop - 72), behavior: "smooth" });
+        }
+      }, 150);
     }
 
     function initMap() {
@@ -2043,13 +2050,15 @@
 
           <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="jumpToDayMap('${item.day}')"
+              <button type="button" onclick="jumpToDayMap('${item.day}')"
+                      title="사이트 내 인터랙티브 지도 탭에서 ${item.day} 동선 보기"
                       class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white flex items-center gap-1 shadow-sm transition">
-                <span>🗺️ 지도 동선</span>
+                <span>🗺️ 지도 동선 보기</span>
               </button>
-              <a href="${(DAILY_ROUTES[item.day] && DAILY_ROUTES[item.day].gmapsUrl) || '#'}" target="_blank"
+              <a href="${(DAILY_ROUTES[item.day] && DAILY_ROUTES[item.day].gmapsUrl) || '#'}" target="_blank" rel="noopener noreferrer"
+                 title="Google Maps에서 ${item.day} 전체 길찾기 노선 열기"
                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1 transition">
-                <span>📍 구글맵 ↗</span>
+                <span>📍 구글맵 길찾기 ↗</span>
               </a>
             </div>
             <div class="flex items-center gap-1.5">
