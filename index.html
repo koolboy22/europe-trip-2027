@@ -2711,13 +2711,17 @@
 
     let currentActiveTab = "map-section";
     let pendingScrollRestore = null;
+    const tabScrollPositions = {};
 
     function saveScrollPos() {
       if (!appInitialized || pendingScrollRestore !== null) return;
+      const y = Math.round(window.scrollY || 0);
+      tabScrollPositions[currentActiveTab] = y;
       try {
         sessionStorage.setItem("europeTrip_scroll", JSON.stringify({
           tab: currentActiveTab,
-          y: Math.round(window.scrollY || 0)
+          y,
+          positions: tabScrollPositions
         }));
       } catch (e) {}
     }
@@ -2732,7 +2736,15 @@
     }, { passive: true });
     window.addEventListener("pagehide", saveScrollPos);
 
-    function switchMainTab(tabId, skipScroll) {
+    function switchMainTab(tabId, skipScroll, fromHistory) {
+      if (appInitialized && currentActiveTab && currentActiveTab !== tabId && pendingScrollRestore === null) {
+        tabScrollPositions[currentActiveTab] = Math.round(window.scrollY || 0);
+        try {
+          if (history.state && history.state.tab === currentActiveTab) {
+            history.replaceState({ tab: currentActiveTab, scrollY: tabScrollPositions[currentActiveTab] }, "", "#" + currentActiveTab);
+          }
+        } catch (e) {}
+      }
       currentActiveTab = tabId;
       document.querySelectorAll(".main-tab-section").forEach(sec => {
         if (sec.id === tabId) {
@@ -2768,8 +2780,12 @@
 
       try {
         localStorage.setItem("europeTrip_activeTab", tabId);
-        if (window.location.hash !== "#" + tabId) {
-          history.replaceState(null, "", "#" + tabId);
+        if (!fromHistory) {
+          if (window.location.hash !== "#" + tabId) {
+            history.pushState({ tab: tabId, scrollY: tabScrollPositions[tabId] || 0 }, "", "#" + tabId);
+          } else {
+            history.replaceState({ tab: tabId, scrollY: tabScrollPositions[tabId] || 0 }, "", "#" + tabId);
+          }
         }
       } catch (e) {}
 
@@ -3114,12 +3130,20 @@
       try {
         savedTab = localStorage.getItem("europeTrip_activeTab") || "";
         const rawScroll = sessionStorage.getItem("europeTrip_scroll");
-        if (rawScroll) savedScroll = JSON.parse(rawScroll);
+        if (rawScroll) {
+          savedScroll = JSON.parse(rawScroll);
+          if (savedScroll && savedScroll.positions) {
+            Object.assign(tabScrollPositions, savedScroll.positions);
+          }
+        }
       } catch (e) {}
       const initialTab = [hashId, savedTab].find(
         id => id && document.getElementById(id)?.classList.contains("main-tab-section")
       ) || "map-section";
-      switchMainTab(initialTab, true);
+      switchMainTab(initialTab, true, true);
+      try {
+        history.replaceState({ tab: initialTab, scrollY: (savedScroll && savedScroll.tab === initialTab ? savedScroll.y : 0) }, "", "#" + initialTab);
+      } catch (e) {}
 
       if (savedScroll && savedScroll.tab === initialTab && savedScroll.y > 0) {
         pendingScrollRestore = savedScroll.y;
@@ -3136,10 +3160,26 @@
       }
     }
 
+    function restoreHistoryTab(e) {
+      const hashId = (window.location.hash || "").replace("#", "");
+      const targetTab = (e && e.state && e.state.tab) || hashId;
+      if (targetTab && document.getElementById(targetTab)?.classList.contains("main-tab-section")) {
+        switchMainTab(targetTab, true, true);
+        const targetY = (e && e.state && typeof e.state.scrollY === "number")
+          ? e.state.scrollY
+          : (tabScrollPositions[targetTab] || 0);
+        pendingScrollRestore = targetY;
+        requestAnimationFrame(() => {
+          window.scrollTo(0, targetY);
+          setTimeout(() => { window.scrollTo(0, targetY); pendingScrollRestore = null; }, 120);
+        });
+      }
+    }
+    window.addEventListener("popstate", restoreHistoryTab);
     window.addEventListener("hashchange", () => {
       const hashId = (window.location.hash || "").replace("#", "");
-      if (hashId && document.getElementById(hashId)?.classList.contains("main-tab-section")) {
-        switchMainTab(hashId, true);
+      if (hashId && hashId !== currentActiveTab && document.getElementById(hashId)?.classList.contains("main-tab-section")) {
+        restoreHistoryTab(null);
       }
     });
 
