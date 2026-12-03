@@ -536,8 +536,11 @@
         </div>
 
         <div class="bg-white rounded-xl border border-teal-100 px-4 py-2.5 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
-          <span><b>🚐 9인승 밴 렌트 동선 (역방향):</b> 빈 중앙역/공항 픽업 → 슐라트밍 4박 → 잘츠부르크 공항(SZG)/중앙역 오스트리아 국내 편도 반납 <span class="text-slate-500">(공항↔역 버스 2번 16~20분 / 택시 €15~20)</span></span>
-          <span class="font-bold text-teal-800">총 주행 약 700~750km (D9 원정 255km 포함) · Sixt 벤츠 비토 투어러(WVAR 9인승 오토·완전자차) €907 + 주유·통행료·추가운전자 = 총 €1,100</span>
+          <span><b>🚐 9인승 밴 렌트 동선 (역방향):</b> 빈 중앙역 픽업 → 슐라트밍 4박 → 잘츠부르크(중앙역/시내/공항) 오스트리아 국내 편도 반납</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-bold text-teal-800">총 주행 약 700~750km · Sixt 공홈 완전자차 총 €1,100 (중개/왜건2대 활용 시 €730~820)</span>
+            <button type="button" onclick="jumpToRentalBoard()" class="px-2.5 py-1 rounded-lg bg-orange-100 hover:bg-orange-200 text-orange-900 font-extrabold transition">🚐 업체 비교·최저가 공략 보기 →</button>
+          </div>
         </div>
 
         <div class="bg-white rounded-xl border border-teal-100 p-4 text-xs space-y-2">
@@ -755,6 +758,16 @@
                   <div class="text-slate-500 mt-0.5">체코·오스트리아 로컬 마트 맥주(€1~1.5) 적극 활용</div>
                 </div>
               </label>
+              <label class="sm:col-span-2 flex items-start gap-2.5 p-3 rounded-lg bg-orange-50/70 border border-orange-200 cursor-pointer hover:border-orange-400">
+                <input type="checkbox" id="opt-rental-broker" onchange="updateBudget()" class="mt-0.5 accent-orange-600" />
+                <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-slate-900">🚐 알프스 렌터카 중개 플랫폼+외부보험 또는 왜건 2대 최적화 (-€280)</div>
+                    <div class="text-slate-600 mt-0.5">Sixt 공홈 완전자차 총합(€1,100) → AutoEurope·Rentalcars 도매 특가(Europcar/Budget) 또는 중형 왜건 2대(총 €730~820)</div>
+                  </div>
+                  <a href="#rental-compare-board" onclick="event.stopPropagation(); document.getElementById('rental-compare-board')?.scrollIntoView({behavior:'smooth'}); return false;" class="text-[11px] font-extrabold text-orange-800 underline shrink-0">아래 상세 비교표 ↓</a>
+                </div>
+              </label>
             </div>
           </div>
 
@@ -876,6 +889,109 @@
           </div>
         </div>
       </div>
+
+      <!-- Car Rental Company Comparison & Cheapest Strategy Board (D7 ~ D11 · 4 Days) -->
+      <div id="rental-compare-board" class="mt-8 pt-6 border-t border-slate-200 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-orange-800 border border-orange-200 mb-1">
+              🚐 D7(10/1 금) 빈 중앙역 픽업 → D11(10/5 화) 잘츠부르크 편도 반납 · 4일(96시간) 기준
+            </span>
+            <h3 class="text-lg font-extrabold text-slate-900">🚐 알프스 렌터카 5개 업체 비교 &amp; 최저가 예약 공략 (최대 €250~370 절감)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">현재 예산에 반영된 <b>Sixt 공홈 실조회(€907 · 주유/톨비 포함 총 €1,100)</b>를 상한선으로 두고, 출발 4~6개월 전 도매 특가나 왜건 2대로 낮추는 실전 가이드입니다.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px] shrink-0">
+            <a href="https://www.autoeurope.eu/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold transition">AutoEurope 비교 ↗</a>
+            <a href="https://www.rentalcars.com/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition">Rentalcars ↗</a>
+            <a href="https://mietwagen.check24.de/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold transition">Check24(독일) ↗</a>
+          </div>
+        </div>
+
+        <!-- 1. 5 Rental Brands Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-xs text-left border-collapse bg-white">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-2.5 px-3 whitespace-nowrap">렌터카 업체</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">중앙역 역사 내 카운터</th>
+                <th class="py-2.5 px-3 whitespace-nowrap">9인승 오토 4일 예상가</th>
+                <th class="py-2.5 px-3">핵심 장단점 &amp; 동선 평가</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-700">
+              <tr class="bg-orange-50/40">
+                <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">① Sixt <span class="text-[10px] px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 ml-1">현재 기준안</span></td>
+                <td class="py-2.5 px-3 whitespace-nowrap">빈 중앙역 ⭕<br/><span class="text-slate-500">잘츠부르크 시내(역 외곽)</span></td>
+                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">공홈 완전자차 <b>€907</b><br/><span class="text-[11px] font-semibold text-emerald-700">중개 경유 시 €620~720</span></td>
+                <td class="py-2.5 px-3"><b>벤츠 비토 투어러(WVAR · 9인승/캐리어6 오토)</b> 보유량 1위·신차 컨디션 최고. 단, 공홈 자체 완전자차 보험료(약 €200)가 비쌈.</td>
+              </tr>
+              <tr class="bg-emerald-50/40">
+                <td class="py-2.5 px-3 font-extrabold text-emerald-950 whitespace-nowrap">② Europcar <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white ml-1">동선 1위 ⭐</span><br/><span class="text-[10px] font-normal text-slate-500">(+ Keddy 서브브랜드)</span></td>
+                <td class="py-2.5 px-3 font-bold text-emerald-800 whitespace-nowrap">빈 중앙역 ⭕<br/>잘츠부르크 중앙역 ⭕</td>
+                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">공홈 완전자차 €945<br/><span class="text-[11px] font-extrabold text-emerald-700">중개 경유 시 €550~680</span></td>
+                <td class="py-2.5 px-3"><b>빈·잘츠부르크 양쪽 중앙역 안에 모두 전용 데스크 보유!</b> 반납 후 도보 3분 만에 뮌헨행 열차 환승 가능. 중개 사이트에서 <code>Keddy</code> 도매 특가 자주 출현.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap">③ Budget / Avis <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 ml-1">가성비</span></td>
+                <td class="py-2.5 px-3 font-bold text-blue-800 whitespace-nowrap">빈 중앙역 ⭕<br/>잘츠부르크 중앙역 ⭕</td>
+                <td class="py-2.5 px-3 font-extrabold text-blue-700 whitespace-nowrap">중개 경유 시 €500~650</td>
+                <td class="py-2.5 px-3">가성비 라인 <b>Budget</b>의 오스트리아 국내 편도 수수료가 저렴함(Ford Tourneo / VW Transporter). 9인승 <b>오토매틱</b> 대수가 적어 5~6개월 전 선점 필수.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap">④ Hertz / Thrifty</td>
+                <td class="py-2.5 px-3 whitespace-nowrap">빈 중앙역 ⭕<br/>잘츠부르크 중앙역 ⭕</td>
+                <td class="py-2.5 px-3 font-semibold whitespace-nowrap">중개 경유 시 €520~700</td>
+                <td class="py-2.5 px-3">양쪽 기차역 지점 보유. 가성비 브랜드 <code>Thrifty</code> 또는 카드사·항공사 제휴 할인코드(CDP) 적용 시 유리.</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-600 whitespace-nowrap">⑤ Enterprise / Alamo<br/><span class="text-[10px] font-normal text-slate-400">(현지 파트너 Megadrive)</span></td>
+                <td class="py-2.5 px-3 text-rose-600 font-semibold whitespace-nowrap">기차역 내 없음 ❌<br/><span class="text-[10px] text-slate-500">(공항·시내 외곽만)</span></td>
+                <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">중개 경유 시 €460~600</td>
+                <td class="py-2.5 px-3">대여료 자체는 저렴하나 <b>빈·잘츠부르크 중앙역 내 카운터가 없어</b> 5인+대형 캐리어 5개 택시 이동 비용·시간 발생 → 비추천.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2. Top 3 Cost-Saving Methods Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs leading-relaxed">
+          <div class="rounded-2xl border-2 border-emerald-500 bg-emerald-50/40 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[11px]">🥇 전략 1 · 9인승 밴 유지 추천</span>
+              <span class="font-extrabold text-emerald-800">-€230 ~ €320 절감</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900">중개 도매가 + 외부 풀커버 보험</div>
+            <p class="text-slate-700">
+              • <b>방법:</b> <b>AutoEurope · Rentalcars · QEEQ · Check24</b>에서 <code>Europcar</code> 또는 <code>Budget</code>(잘츠부르크 중앙역 반납) 9인승 오토 검색 → 보험은 렌트사 현장 보험(€200) 대신 <b>중개사 풀커버 / <a href="https://www.rentalcover.com/ko" target="_blank" rel="noopener noreferrer" class="underline font-bold text-emerald-800">RentalCover ↗</a>(4일 €55~75)</b> 가입.<br/>
+              • <b>총비용(유류·톨비 포함):</b> <b>약 €780 ~ €870</b> (단, 사고 시 카드 선결제 후 온라인 100% 청구 환급 · 디파짓 한도 €1,500 여유 필요)
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-blue-200 bg-blue-50/40 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-extrabold text-[11px]">🥈 전략 2 · 최대 가성비 &amp; 운전편의</span>
+              <span class="font-extrabold text-blue-800">-€330 ~ €390 절감</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900">중형 왜건(Combi) 오토 2대 분산 렌트</div>
+            <p class="text-slate-700">
+              • 유럽 국민 왜건(<b>Octavia Combi / Passat Variant 오토</b>) 2대는 1대당 €250~280 수준! 1호차(3명+짐3), 2호차(2명+짐2)로 트렁크 여유 만점.<br/>
+              • <b>4일 총합:</b> 렌트 2대(€520) + 추가운전자(<b>€0 무료!</b>) + 유류비(€125) + 그로스글로크너 2대(€86) = <b>총 €710 ~ €770</b>! 산악도로·주차 압도적 편리.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-extrabold text-[11px]">🥉 전략 3 · 타이밍 &amp; 지점 꿀팁</span>
+              <span class="font-extrabold text-amber-900">추가 -€50 ~ €150</span>
+            </div>
+            <div class="text-sm font-extrabold text-slate-900">무료취소 선점 후 27년 4~6월 갈아타기</div>
+            <p class="text-slate-700">
+              • <b>리샤핑(Re-shopping):</b> 무료취소 요금(선결제 0원)으로 9인승 오토를 먼저 걸어두고, 도매 특가가 풀리는 <b>2027년 4~6월</b>에 더 싼 조건으로 무료 갈아타기!<br/>
+              • <b>지점 팁:</b> 픽업은 공항세(15~22%)가 없는 <b>빈 중앙역</b> 고정! 반납은 <b>잘츠부르크 중앙역 vs 공항(SZG · 간혹 편도비 면제)</b> 두 곳 모두 찍어 비교하세요. <i>(산악 급경사 고려해 수동 대신 오토 필수 유지)</i>
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Section 5.5: Essential Travel Knowledge & Local Etiquette -->
@@ -929,7 +1045,7 @@
             <li>• <b>유럽 기차 예매 &amp; 좌석 지정:</b> Omio는 대행 수수료가 붙으므로 <b>시간 비교만 Omio로 보고 결제는 공식 사이트(<a href="https://www.oebb.at/en/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">ÖBB 오스트리아 철도 ↗</a> · <a href="https://www.cd.cz/en/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">ČD 체코 철도 ↗</a> · <a href="https://regiojet.com/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">RegioJet ↗</a> · <a href="https://int.bahn.de/en" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">DB 독일 철도 ↗</a>)</b>를 이용하세요. <b>사전 예매 필수 2구간(D4 프라하→빈 · D11 잘츠부르크→뮌헨)</b>은 5명 함께 앉기 위해 발권 시 <b>좌석 지정(약 €3/인, 별도 옵션)</b>을 꼭 추가하세요!</li>
             <li>• <b>바이에른 티켓 시간 제한:</b> 뮌헨 근교 퓌센(D12 수)·가르미슈(D13 목)는 모두 평일이므로 <b>오전 9시 정각부터</b> 탑승 가능합니다 (<a href="https://int.bahn.de/en/offers/regional/regional-day-ticket-bavaria" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">DB 바이에른 티켓 예매 ↗</a>). 5명 이름을 티켓에 볼펜으로 적어두세요.</li>
             <li>• <b>뮌헨 중앙역 짐 보관 (출국일 활용):</b> 중앙역이 공사 중이라 역내 락커 수가 적습니다. <a href="https://bounce.com/s?query=Munich%20Central%20Station" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Bounce 짐보관 예약 ↗</a> / <a href="https://radicalstorage.com/storage-list/munich" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Radical Storage ↗</a> 앱(역 앞 호텔·상점 1개 약 €3.5~5/일) 또는 <b>Bavarian Lockers</b>(북쪽 출구 Marsstraße 13)로 5개 미리 예약하세요.</li>
-            <li>• <b>렌트카(9인승 밴 · 빈 중앙역 픽업 → 잘츠부르크 반납):</b> <a href="https://www.sixt.com/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Sixt 렌트카 ↗</a> / <a href="https://www.europcar.com/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Europcar ↗</a> / <a href="https://www.ddsg-blue-danube.at/en/wachau-cruises/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">ÖBB 바하우 콤비 티켓 ↗</a>. 필수 준비물: 한국 운전면허증 + <b>국제운전면허증</b>(경찰서·공항 발급) + <b>주운전자 명의 실물 신용카드</b>(해외결제 가능, 체크카드 불가).</li>
+            <li>• <b>렌트카(9인승 밴 · 빈 중앙역 픽업 → 잘츠부르크 반납):</b> <a href="https://www.sixt.com/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Sixt ↗</a> / <a href="https://www.europcar.com/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Europcar(양쪽 중앙역 입점) ↗</a> / <a href="https://www.autoeurope.eu/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">AutoEurope 도매비교 ↗</a> / <a href="https://www.rentalcars.com/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">Rentalcars ↗</a> (<button type="button" onclick="jumpToRentalBoard()" class="text-orange-700 font-extrabold underline">💰 예산 탭 ‘업체 비교·최저가 공략’ 바로가기 →</button>). 필수 준비물: 한국 운전면허증 + <b>국제운전면허증</b> + <b>주운전자 명의 실물 신용카드</b>(체크카드 불가).</li>
             <li>• <b>9월 말~10월 초 기온(도시 18~21°C / 알프스 5~17°C):</b> 10월 중순보다 훨씬 따뜻하고 해가 길지만, 해발 2,700m 다흐슈타인 빙하와 아침·저녁은 쌀쌀합니다. <b>가벼운 바람막이 + 경량 패딩 + 트레킹화</b> 레이어링을 추천합니다.</li>
             <li>• <b>멀티탭 &amp; 보온병 &amp; 수영복:</b> 숙소 콘센트가 부족할 수 있어 5인용 <b>멀티탭 1~2개</b>, 트레킹용 <b>개인 보온병</b>, 그리고 <b>D2 프라하 맥주 스파</b>(<a href="https://www.beerspa.com/en/" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-bold underline">beerspa.com 예약 ↗</a>) 및 알프스 숙소 온수욕조·사우나 이용을 위한 <b>개인 수영복</b>을 꼭 챙기세요.</li>
             <li>• <b>프라하·빈·알프스·뮌헨 핵심 사전 예매 링크 모음:</b>
@@ -2357,6 +2473,18 @@
       renderPlaces(filter);
     }
 
+    function jumpToRentalBoard() {
+      switchMainTab("budget-section", true);
+      setTimeout(() => {
+        if (typeof budgetChartInstance !== "undefined" && budgetChartInstance) budgetChartInstance.resize();
+        const el = document.getElementById("rental-compare-board");
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 76;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      }, 100);
+    }
+
     // 5. Budget Simulator
     function updateBudget() {
       const fx = parseInt(document.getElementById("fx-rate").value, 10);
@@ -2368,8 +2496,10 @@
       let tickets = 1060;
 
       const lunchExtra = document.getElementById("opt-lunch-picnic").checked;
+      const rentalOpt = document.getElementById("opt-rental-broker")?.checked;
       if (document.getElementById("opt-dinner-modest").checked) food -= 300;
       if (document.getElementById("opt-early-train").checked) transport -= 180;
+      if (rentalOpt) transport -= 280;
       if (lunchExtra) food -= 320;
       if (document.getElementById("opt-mart-party").checked) food -= 150;
 
@@ -2395,9 +2525,13 @@
         ? "핵심 맛집 점심 4회(€440) + 도시락 10회(€300)"
         : "맛집·산장 점심 8회(€880) + 트레킹·이동 도시락 6회(€180)";
 
+      const rentalDesc = rentalOpt
+        ? "알프스 렌터카 중개 특가/왜건 2대 최적화(€820 · 유류·통행료 포함)"
+        : "Sixt 벤츠 비토 투어러 WVAR 9인승 오토 4일(완전자차·무료취소 €907 + 주유·통행료·추가운전자 = €1,100)";
+
       const rows = [
         { cat: "🏠 숙소 (14박 실조회)", desc: "프라하 €1,200(4박·도시세포함) + 빈 €1,066(3박) + 슐라트밍 €1,488(4박·카드포함) + 뮌헨 €835(3박)", eur: lodging },
-        { cat: "🚆 교통 (Sixt 실조회 반영)", desc: "Sixt 벤츠 비토 투어러 WVAR 9인승 오토 4일(완전자차·무료취소 €907 + 주유·그로스글로크너 통행료·추가운전자 = €1,100) + 장거리 기차 2구간(€350) + 바이에른 티켓·시내(€250) + 공항(€90) + 빈(€85) + 프라하(€75)", eur: transport },
+        { cat: "🚆 교통 (Sixt 실조회 반영)", desc: `${rentalDesc} + 장거리 기차 2구간(€350) + 바이에른 티켓·시내(€250) + 공항(€90) + 빈(€85) + 프라하(€75)`, eur: transport },
         { cat: "🍽️ 식비 (1안 도시락 6회 반영)", desc: `맛집 디너 4회(€1,275) + D5 호이리게(€200) + 장보기 저녁 8회(€720) + ${lunchDesc} + 아침(€455) + 카페·간식(€400)`, eur: food },
         { cat: "🎟️ 입장료·투어 (옵션 1)", desc: "ÖBB 바하우 콤비(€440) + 프라하 성·크루즈(€175) + 쇤브룬 Grand(€160) + 노이슈반슈타인(€135) + 아드몬트 도서관(€100) + 파르트나흐(€50)", eur: tickets }
       ];
