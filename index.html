@@ -2746,7 +2746,7 @@
               ${p.orderGuide ? `
                 <details class="mt-2.5 rounded-xl bg-blue-50/60 border border-blue-200/80 text-xs">
                   <summary class="cursor-pointer px-3 py-2 font-bold text-blue-900 select-none">
-                    📖 5인 추천 주문 · 맥주 가이드
+                    ${p.category === "마트/시장" ? "🛒 장보기 가이드" : "📖 5인 추천 주문 · 맥주 가이드"}
                   </summary>
                   <div class="px-3 pb-3 pt-1.5 text-slate-700 leading-relaxed space-y-1.5 border-t border-blue-100">
                     ${p.orderGuide}
