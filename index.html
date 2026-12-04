@@ -1613,6 +1613,7 @@
 
   <script>
     // 1. Data Definitions (Rich Hourly Timeline & Details per Day)
+    const gmap = (label, q) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:text-emerald-900 font-semibold underline decoration-emerald-400/70">${label}📍</a>`;
     const SCHEDULE_DATA = [
       {
         day: "D0", date: "9/24 (금)", base: "프라하", badgeColor: "bg-slate-200 text-slate-800",
@@ -1635,11 +1636,11 @@
         meals: { b: "프라하 3대 카페 (루브르·임페리얼·오리엔트 중 택1)", l: "구시가지 점심 (민초브나 1순위 · 또는 로칼 들로우하)", d: "숙소 웰컴 파티 (체코 소시지·스테이크·필스너 우르켈)" },
         timeline: [
           { time: "09:30~10:45", act: "전날 밤 도착 후 꿀잠 기상(욕실 1개·시차 고려해 여유 출발)! 프라하 구시가지 로컬 카페(① <a href=\"https://www.cafelouvre.cz/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">카페 루브르 ↗</a> 09:00~ · ② <a href=\"https://www.cafeimperial.cz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">카페 임페리얼 ↗</a> 07:00~ 예약필수 · ③ <a href=\"https://www.grandcafeorient.cz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">그랜드 카페 오리엔트 ↗</a> 10:00~ 큐비즘)에서 첫 브런치 & 커피 (싱가포르 친구 합류)" },
-          { time: "10:45~13:00", act: "화약탑 → 구시가지 광장(천문시계탑·틴 성모 마리아 교회) → 하벨 시장 & 유대인 지구(요세포프) 여유 산책" },
+          { time: "10:45~13:00", act: `${gmap('화약탑', 'Powder Tower Prague')} → ${gmap('구시가지 광장', 'Old Town Square Prague')}(${gmap('천문시계탑', 'Prague Astronomical Clock')}·${gmap('틴 성모 마리아 교회', 'Church of Our Lady before Tyn Prague')}) → ${gmap('하벨 시장', 'Havelske trziste Prague')} & ${gmap('유대인 지구(요세포프)', 'Josefov Prague')} 여유 산책` },
           { time: "13:00~14:30", act: "🍽️ [D1 점심] 구시가지 광장 바로 앞 ‘민초브나(<a href=\"https://www.restauracemincovna.cz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Mincovna 예약 ↗</a>)’(탱크 필스너 우르켈·콩피 오리·굴라시) 또는 캐주얼 펍 ‘로칼 들로우하(<a href=\"https://lokal-dlouha.ambi.cz/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Lokál ↗</a>)’(탱크 맥주·스마제니 시르·스비치코바)" },
           { time: "15:00~16:30", act: "숙소 복귀 휴식 및 시차 컨디션 조절" },
-          { time: "16:30~18:00", act: "🛒 화약탑 옆 팔라디움(Palladium) 지하 대형 ‘Albert’ 마트 장보기 — 체코 맥주(필스너·라데가스트 12°·코젤)·모라비아 와인(팔라바·벨틀린스키 젤레니·프란코브카) + 델리 조리된 슈니첼(또는 스테이크)·햄·헤르멜린 치즈·우토페네츠(Utopenec, 절임 소시지)·감자칩 + 아침·D3 도시락용 빵·크림치즈·햄·요거트·9월 제철 과일·생수 (토·일 정상 영업!)" },
-          { time: "18:30~21:30", act: "숙소 거실에서 5인 웰컴 파티 후 구시가지 광장·카를교 야경 가볍게 산책" }
+          { time: "16:30~18:00", act: `🛒 화약탑 옆 ${gmap('팔라디움(Palladium) 지하 Albert 마트', 'Palladium Albert Supermarket Prague')} 장보기 — 체코 맥주(필스너·라데가스트 12°·코젤)·모라비아 와인(팔라바·벨틀린스키 젤레니·프란코브카) + 델리 조리된 슈니첼(또는 스테이크)·햄·헤르멜린 치즈·우토페네츠(Utopenec, 절임 소시지)·감자칩 + 아침·D3 도시락용 빵·크림치즈·햄·요거트·9월 제철 과일·생수 (토·일 정상 영업!)` },
+          { time: "18:30~21:30", act: `숙소 거실에서 5인 웰컴 파티 후 ${gmap('구시가지 광장', 'Old Town Square Prague')}·${gmap('카를교', 'Charles Bridge Prague')} 야경 가볍게 산책` }
         ],
         check: "전날 밤(9/24) 체크인 덕분에 짐 스트레스 없이 시작합니다! 프라하 숙소는 욕실 1개이므로 아침 준비에 여유를 두세요."
       },
@@ -1649,11 +1650,11 @@
         transport: "🚋 명물 22번 트램 · 도보", trek: "쉬움 (프라하 성~페트르진~말라스트라나 100% 내리막 3.5km)", dinner: "🛒 숙소 만찬 (체코 맥주 & 모라비아 와인)",
         meals: { b: "숙소 조식 (전날 Albert 장본 로즐리크 빵·루치나 크림치즈·프라하 햄·제철 과일)", l: "말라스트라나 ‘Pork's’ 꼴레뇨 늦점심 (13:00 예약 · 핵심 맛집 유지)", d: "숙소 만찬 (체코 맥주 & 스테이크 홈파티)" },
         timeline: [
-          { time: "09:00~11:30", act: "명물 ‘22번 트램’으로 언덕 위 포호르젤레츠(Pohořelec) 하차 → 스트라호프 수도원 전망대 → 🏰 프라하 성(Pražský hrad) 통합권 ‘서킷 B’(성 비투스 대성당·구왕궁·성 이지 바실리카·황금소로, <a href=\"https://www.hrad.cz/en/prague-castle-for-visitors/tickets\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">hrad.cz 공식 예매 ↗</a> QR 입장)" },
-          { time: "11:30~13:00", act: "🥾 [100% 내리막 원웨이 산책] 프라하 성 서쪽 → ‘페트르진 언덕(Petřín Hill)’ 초가을 숲길(약 3km, 오르막 없이 완만한 내리막!) 산책하며 붉은 지붕 파노라마 조망 후 말라스트라나(소지구) 하산" },
-          { time: "13:00~14:30", act: "🍽️ 말라스트라나 카를교 입구 꼴레뇨 명가 ‘Pork's (Mostecká 16)’에서 바삭한 꼴레뇨 & 레자네 생맥주 점심 (<a href=\"https://www.porks.cz\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">porks.cz 예약 ↗</a> 13:00 사전 예약 — 점심 피크 직후라 여유!)" },
-          { time: "14:30~16:00", act: "캄파 섬 & 카를교 도보 횡단 후 숙소 복귀 휴식 (컨디션 조절)" },
-          { time: "16:30~18:00", act: "🍺 [선택 1 · 여독 회복 추천] 체코 전통 ‘오리지널 맥주 스파’(<a href=\"https://www.beerspa.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">beerspa.com 예약 ↗</a> · 5인 예약 필수·수영복 지참) · 🌅 [선택 2] 우 플레쿠(<a href=\"https://en.ufleku.cz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">ufleku.cz ↗</a>) 500년 흑맥주 또는 레트나 공원 선셋 비어가든(택1만 진행해 도보 과부하 방지!)" },
+          { time: "09:00~11:30", act: `명물 ‘22번 트램’으로 언덕 위 ${gmap('포호르젤레츠(Pohořelec)', 'Pohorelec Prague')} 하차 → ${gmap('스트라호프 수도원 전망대', 'Strahov Monastery Viewpoint Prague')} → 🏰 ${gmap('프라하 성(Pražský hrad)', 'Prague Castle')} 통합권 ‘서킷 B’(성 비투스 대성당·구왕궁·성 이지 바실리카·황금소로, <a href="https://www.hrad.cz/en/prague-castle-for-visitors/tickets" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">hrad.cz 공식 예매 ↗</a> QR 입장)` },
+          { time: "11:30~13:00", act: `🥾 [100% 내리막 원웨이 산책] 프라하 성 서쪽 → ‘${gmap('페트르진 언덕(Petřín Hill)', 'Petrin Hill Prague')}’ 초가을 숲길(약 3km, 오르막 없이 완만한 내리막!) 산책하며 붉은 지붕 파노라마 조망 후 말라스트라나(소지구) 하산` },
+          { time: "13:00~14:30", act: `🍽️ 말라스트라나 카를교 입구 꼴레뇨 명가 ‘${gmap("Pork's (Mostecká 16)", "Porks Mostecka 16 Prague")}’에서 바삭한 꼴레뇨 & 레자네 생맥주 점심 (<a href="https://www.porks.cz" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">porks.cz 예약 ↗</a> 13:00 사전 예약 — 점심 피크 직후라 여유!)` },
+          { time: "14:30~16:00", act: `${gmap('캄파 섬', 'Kampa Island Prague')} & ${gmap('카를교', 'Charles Bridge Prague')} 도보 횡단 후 숙소 복귀 휴식 (컨디션 조절)` },
+          { time: "16:30~18:00", act: `🍺 [선택 1 · 여독 회복 추천] 체코 전통 ‘오리지널 맥주 스파’(<a href="https://www.beerspa.com/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">beerspa.com 예약 ↗</a> · 5인 예약 필수·수영복 지참) · 🌅 [선택 2] 우 플레쿠(<a href="https://en.ufleku.cz/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">ufleku.cz ↗</a>) 500년 흑맥주 또는 ${gmap('레트나 공원 선셋 비어가든', 'Letna Beer Garden Prague')}(택1만 진행해 도보 과부하 방지!)` },
           { time: "18:30~21:30", act: "숙소 복귀 후 체코 맥주 & 남모라비아 와인 홈파티 (+ 내일 D3 트레킹용 샌드위치 재료 미리 준비)" }
         ],
         check: "💡 성 관람 후 바로 페트르진 숲길을 내리막으로 내려와 Pork's에서 점심을 먹는 원웨이 동선으로 개선해 오르막 역행과 도보 피로를 크게 줄였습니다. (트라비 패스 앱: <a href=\"https://pidlitacka.cz/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline font-bold\">PID Lítačka ↗</a>)"
@@ -1664,10 +1665,10 @@
         transport: "🚆 교외 기차 (편도 40분) · ⛴️ 블타바강 야경 유람선", trek: "보통 (카를슈테인 숲길 & 벨카 아메리카 협곡 6km, 2.5시간)", dinner: "🍽️ 프라하 맛집 디너 + ⛴️ 블타바 야경 크루즈",
         meals: { b: "숙소 조식 (로즐리크 빵·크림치즈·요거트·제철 과일)", l: "🥪 [도시락 #1] 숙소 샌드위치·과일 & 보온병 커피 (벨카 아메리카 협곡 피크닉 · 대안: 마을 식당)", d: "🍽️ 로칼 들로우하(꼴레뇨·탱크 필스너) 또는 칸티나(드라이에이징 스테이크)" },
         timeline: [
-          { time: "09:00~15:00", act: "🥾 [근교 자연 트레킹 · 표준안] 카를슈테인 성(<a href=\"https://www.hrad-karlstejn.cz/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">hrad-karlstejn.cz 투어 예매 ↗</a> · 기차 40분) 관람 후 참나무 숲길 & ‘벨카 아메리카(체코의 그랜드캐니언 협곡 호수)’ 트레킹(6km) + 🥪 전망대 벤치에서 숙소 준비 샌드위치·보온병 커피 피크닉! (※ 보헤미안 스위스는 왕복 4시간+트레킹으로 저녁 디너·크루즈와 병행 시 과부하되므로 카를슈테인 강력 권장)" },
+          { time: "09:00~15:00", act: `🥾 [근교 자연 트레킹 · 표준안] ${gmap('카를슈테인 성', 'Karlstejn Castle Czechia')}(<a href="https://www.hrad-karlstejn.cz/en" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">hrad-karlstejn.cz 투어 예매 ↗</a> · 기차 40분) 관람 후 참나무 숲길 & ‘${gmap('벨카 아메리카', 'Velka Amerika Czechia')}(체코의 그랜드캐니언 협곡 호수)’ 트레킹(6km) + 🥪 전망대 벤치에서 숙소 준비 샌드위치·보온병 커피 피크닉! (※ 보헤미안 스위스는 왕복 4시간+트레킹으로 저녁 디너·크루즈와 병행 시 과부하되므로 카를슈테인 강력 권장)` },
           { time: "15:30~18:00", act: "프라하 복귀 → 숙소 30분 휴식 후 마뉴팍투라 기념품 쇼핑 & 🛒 팔라디움 Albert에서 <b>내일(D4·공휴일) 기차용 도시락 재료(빵·햄·치즈·과일·체코 병맥주)</b> 미리 장보기!" },
           { time: "18:30~20:30", act: "🍽️ [D3 저녁 선택] ① ‘로칼 들로우하(Lokál Dlouhááá)’(<a href=\"https://lokal-dlouha.ambi.cz/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">lokal-dlouha.ambi.cz 예약 ↗</a> · 탱크 필스너·스비치코바, 2~3주 전 예약 필수) 또는 ② 정육 스테이크 ‘칸티나(Kantýna)’(<a href=\"https://www.kantyna.ambi.cz/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">kantyna.ambi.cz ↗</a> · 드라이에이징 타르타르 405 Kč·즉석 스테이크, 워크인)" },
-          { time: "20:45~22:00", act: "⛴️ 블타바강(Vltava) 야경 크루즈 (식사 미포함 50분 관광선 · 약 390~450 Kč/€16~18) — 체흐 다리 4번 선착장 출발, <a href=\"https://www.prague-boats.cz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">prague-boats.cz 예매 ↗</a> 권장 (※ 피곤 시 야경 산책으로 대체 가능)" }
+          { time: "20:45~22:00", act: `⛴️ 블타바강(Vltava) 야경 크루즈 (식사 미포함 50분 관광선 · 약 390~450 Kč/€16~18) — ${gmap('체흐 다리 4번 선착장', 'Cechuv most Pier 4 Prague')} 출발, <a href="https://www.prague-boats.cz/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">prague-boats.cz 예매 ↗</a> 권장 (※ 피곤 시 야경 산책으로 대체 가능)` }
         ],
         check: "⚠️ 내일(9/28 화)은 체코 ‘성 바츨라프의 날(공휴일)’로 대형마트(Albert 등)가 휴무입니다. D4 기차 도시락 재료와 기념품은 오늘 저녁 미리 구매하세요!"
       },
@@ -1677,11 +1678,11 @@
         transport: "🚆 직통 Railjet/RegioJet 기차 (4시간) · 🚋 빈 트램", trek: "도보 산책 (나슈마르크트 & 구시가지 3km)", dinner: "🛒 빈 중앙역 마트 장보기 & 숙소 만찬",
         meals: { b: "프라하 숙소 조식", l: "🥪 [도시락 #2] 프라하→빈 기차 피크닉 (전날 준비한 샌드위치·과일·체코 맥주·보온병 커피)", d: "숙소 만찬 (오스트리아 소시지·스테이크·와인)" },
         timeline: [
-          { time: "09:30~10:30", act: "프라하 숙소 체크아웃 후 프라하 중앙역(Praha hl.n.) 이동 (전날 밤 만든 기차용 샌드위치·보온병 커피 지참)" },
-          { time: "10:50~14:50", act: "🚆 프라하 중앙역 → 빈 중앙역(Wien Hbf) 직통 Railjet/RegioJet 이동 (4시간 · <a href=\"https://www.cd.cz/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">ČD 체코철도 ↗</a> / <a href=\"https://regiojet.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">RegioJet ↗</a> / <a href=\"https://www.oebb.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">ÖBB ↗</a> 사전 예매 · 좌석 피크닉 점심 & 체코 병맥주 한잔)" },
+          { time: "09:30~10:30", act: `프라하 숙소 체크아웃 후 ${gmap('프라하 중앙역(Praha hl.n.)', 'Praha hlavni nadrazi')} 이동 (전날 밤 만든 기차용 샌드위치·보온병 커피 지참)` },
+          { time: "10:50~14:50", act: `🚆 프라하 중앙역 → ${gmap('빈 중앙역(Wien Hbf)', 'Wien Hauptbahnhof')} 직통 Railjet/RegioJet 이동 (4시간 · <a href="https://www.cd.cz/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">ČD 체코철도 ↗</a> / <a href="https://regiojet.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">RegioJet ↗</a> / <a href="https://www.oebb.at/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">ÖBB ↗</a> 사전 예매 · 좌석 피크닉 점심 & 체코 병맥주 한잔)` },
           { time: "15:00~16:15", act: "빈 중앙역 인근 4베드룸 에어비앤비 체크인 및 여유 휴식 (5인 독립침대 숙소!)" },
-          { time: "16:15~18:00", act: "빈 최대 재래시장 ‘나슈마르크트(Naschmarkt)’ 산책 & 빈 중앙역 INTERSPAR 장보기 — [식료품] 카이저젬멜·토펜 크림치즈·사과·배·레버케제·케제크라이너·카토펠잘라트·그뤼너 벨트리너·마너 웨하스 / [기념품] 모차르트 쿠겔·호박씨 오일·알프스 허브 암염" },
-          { time: "18:30~21:00", act: "숙소 저녁 식사 후 오페라하우스·케른트너 거리 밤 산책" }
+          { time: "16:15~18:00", act: `빈 최대 재래시장 ‘${gmap('나슈마르크트(Naschmarkt)', 'Naschmarkt Vienna')}’ 산책 & ${gmap('빈 중앙역 INTERSPAR', 'INTERSPAR pronto Wien Hauptbahnhof')} 장보기 — [식료품] 카이저젬멜·토펜 크림치즈·사과·배·레버케제·케제크라이너·카토펠잘라트·그뤼너 벨트리너·마너 웨하스 / [기념품] 모차르트 쿠겔·호박씨 오일·알프스 허브 암염` },
+          { time: "18:30~21:00", act: `숙소 저녁 식사 후 ${gmap('오페라하우스', 'Vienna State Opera')}·${gmap('케른트너 거리', 'Kaerntner Strasse Vienna')} 밤 산책` }
         ],
         check: "프라하→빈 기차는 <a href=\"https://www.cd.cz/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline font-bold\">cd.cz</a> / <a href=\"https://regiojet.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline font-bold\">regiojet.com</a> 조기 예매 시 1인 €20~30대로 매우 저렴하며, 기차 이동 4시간이 체력 회복 버퍼 역할을 합니다."
       },
@@ -1691,11 +1692,11 @@
         transport: "🚋 빈 대중교통 24시간권 (€10.20 · D4/D6는 WienMobil 1회권 €3.00)", trek: "쉬움 (쇤브룬 글로리에테 언덕 정원 산책 4km, 1.5시간)", dinner: "🍷 그린칭 호이리게 햇와인(Sturm) & 전통 뷔페",
         meals: { b: "숙소 조식", l: "피그뮐러(Figlmüller) 슈니첼 점심(핵심 맛집 유지) & 빈 3대 전통 카페", d: "🍷 마이어 암 파르플라츠 (Mayer am Pfarrplatz) 햇와인 & 로스트 포크" },
         timeline: [
-          { time: "09:00~12:00", act: "합스부르크 황실 여름 별궁 ‘쇤브룬 궁전(Schönbrunn)’ 내부 관람(<a href=\"https://www.imperialtickets.com/en/schoenbrunn-palace\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">imperialtickets.com 공식 예매 ↗</a>) 후 글로리에테(Gloriette) 언덕 전망대 정원 산책" },
-          { time: "12:45~14:15", act: "🍽️ U4/U1 지하철 이동(이동·도보 40분 여유 확보) → 구시가지 ‘피그뮐러(Figlmüller)’ 원조 슈니첼 점심 (<a href=\"https://www.figlmueller.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">figlmueller.at 예약 ↗</a> · 12:45~13:00 사전 예약 권장)" },
-          { time: "14:30~16:00", act: "비엔나 3대 카페(<a href=\"https://www.cafecentral.wien/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Café Central 예약 ↗</a> / <a href=\"https://www.demel.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Demel ↗</a> / <a href=\"https://www.sacher.com/en/restaurants/cafe-sacher-wien/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Sacher ↗</a>) 멜랑주·자허토르테 티타임 & 링슈트라세 산책" },
+          { time: "09:00~12:00", act: `합스부르크 황실 여름 별궁 ‘${gmap('쇤브룬 궁전(Schönbrunn)', 'Schoenbrunn Palace Vienna')}’ 내부 관람(<a href="https://www.imperialtickets.com/en/schoenbrunn-palace" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">imperialtickets.com 공식 예매 ↗</a>) 후 ${gmap('글로리에테(Gloriette)', 'Gloriette Schoenbrunn Vienna')} 언덕 전망대 정원 산책` },
+          { time: "12:45~14:15", act: `🍽️ U4/U1 지하철 이동(이동·도보 40분 여유 확보) → 구시가지 ‘${gmap('피그뮐러(Figlmüller)', 'Figlmueller Baeckerstrasse Vienna')}’ 원조 슈니첼 점심 (<a href="https://www.figlmueller.at/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">figlmueller.at 예약 ↗</a> · 12:45~13:00 사전 예약 권장)` },
+          { time: "14:30~16:00", act: `비엔나 3대 카페(<a href="https://www.cafecentral.wien/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">Café Central 예약 ↗</a> / <a href="https://www.demel.com/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">Demel ↗</a> / <a href="https://www.sacher.com/en/restaurants/cafe-sacher-wien/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">Sacher ↗</a>) 멜랑주·자허토르테 티타임 & ${gmap('링슈트라세', 'Ringstrasse Vienna')} 산책` },
           { time: "16:00~17:15", act: "☕ 숙소 복귀 휴식(또는 시내 휴식) — 12시간 연속 무휴 일정 방지 및 50대 컨디션 조절!" },
-          { time: "17:30~20:30", act: "🍷 [빈 호이리게 와인 밤] 트램 D번 → 베토벤이 교향곡 9번을 작곡한 1683년 와인 농가 ‘마이어 암 파르플라츠’(<a href=\"https://www.pfarrplatz.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">pfarrplatz.at 예약 ↗</a>)에서 햇와인(Sturm) & 게미슈터 자츠 만찬" }
+          { time: "17:30~20:30", act: `🍷 [빈 호이리게 와인 밤] 트램 D번 → 베토벤이 교향곡 9번을 작곡한 1683년 와인 농가 ‘${gmap('마이어 암 파르플라츠', 'Mayer am Pfarrplatz Vienna')}’(<a href="https://www.pfarrplatz.at/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">pfarrplatz.at 예약 ↗</a>)에서 햇와인(Sturm) & 게미슈터 자츠 만찬` }
         ],
         check: "쇤브룬→피그뮐러 이동시간(40분)과 오후 1시간 휴식 버퍼를 반영해 하루 피로도를 낮췄습니다. (빈 교통권 앱: <a href=\"https://www.wienerlinien.at/wienmobil-app\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline font-bold\">WienMobil ↗</a>)"
       },
@@ -1706,11 +1707,11 @@
         meals: { b: "숙소 조식", l: "뒤른슈타인 도나우 강변 맛집 (리하르트 뢰벤헤르츠·슐로스 뒤른슈타인·로이브너호프)", d: "🍽️ 플라후타 볼차일레(Plachutta) — 황실 소고기 수육 타펠슈피츠 & 비너 슈니첼" },
         timeline: [
           { time: "07:45~09:00", act: "🚆 빈 출발 → 멜크(Melk) 기차 이동(1시간) 후 수도원 도보 이동(15분) (※ 11:00 유람선 탑승을 위해 07:45 출발 필수! 여유 출발 원할 시 09:30 출발 → 13:50 오후 배편 선택 가능)" },
-          { time: "09:00~10:35", act: "도나우강 절벽 위 황금빛 바로크 걸작 ‘멜크 수도원(Stift Melk)’(<a href=\"https://www.stiftmelk.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">stiftmelk.at ↗</a>) 09:00 오픈 첫 타임 관람 (10:35 선착장 도보 15분 이동)" },
-          { time: "11:00~12:40", act: "⛴️ 멜크 선착장 → 뒤른슈타인(Dürnstein) 도나우강 유람선 탑승(<a href=\"https://www.ddsg-blue-danube.at/en/wachau-cruises/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">DDSG 유람선 시간표 ↗</a>)! 포도 수확기 바하우 계곡과 고성들을 강 위에서 감상" },
-          { time: "12:40~15:30", act: "🥾 [뒤른슈타인 점심 & 트레킹] 강변 테라스 ‘리하르트 뢰벤헤르츠’(<a href=\"https://www.richardloewenherz.at/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">richardloewenherz.at ↗</a>) / ‘슐로스 뒤른슈타인’(<a href=\"https://www.donau.com/gastronomie/hotel-schloss-duernstein\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">슐로스 뒤른슈타인 안내 ↗</a>) / ‘로이브너호프’(<a href=\"https://www.loibnerhof.at/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">loibnerhof.at ↗</a>) 점심 후 ‘뒤른슈타인 성터’ 포도밭 산책(1시간)" },
+          { time: "09:00~10:35", act: `도나우강 절벽 위 황금빛 바로크 걸작 ‘${gmap('멜크 수도원(Stift Melk)', 'Stift Melk Austria')}’(<a href="https://www.stiftmelk.at/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">stiftmelk.at ↗</a>) 09:00 오픈 첫 타임 관람 (10:35 선착장 도보 15분 이동)` },
+          { time: "11:00~12:40", act: `⛴️ ${gmap('멜크 선착장', 'DDSG Blue Danube Melk Landing Stage')} → ${gmap('뒤른슈타인(Dürnstein)', 'Duernstein Austria')} 도나우강 유람선 탑승(<a href="https://www.ddsg-blue-danube.at/en/wachau-cruises/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">DDSG 유람선 시간표 ↗</a>)! 포도 수확기 바하우 계곡과 고성들을 강 위에서 감상` },
+          { time: "12:40~15:30", act: `🥾 [뒤른슈타인 점심 & 트레킹] 강변 테라스 ‘리하르트 뢰벤헤르츠’(<a href="https://www.richardloewenherz.at/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">richardloewenherz.at ↗</a>) / ‘슐로스 뒤른슈타인’(<a href="https://www.donau.com/gastronomie/hotel-schloss-duernstein" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">슐로스 뒤른슈타인 안내 ↗</a>) / ‘로이브너호프’(<a href="https://www.loibnerhof.at/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">loibnerhof.at ↗</a>) 점심 후 ‘${gmap('뒤른슈타인 성터', 'Burgruine Duernstein Austria')}’ 포도밭 산책(1시간)` },
           { time: "16:00~17:30", act: "버스/기차로 크렘스(Krems) 경유 빈 복귀 후 숙소 휴식·환복 (1.5시간 여유!)" },
-          { time: "19:00~21:30", act: "🍽️ [빈 대표 맛집 디너] ‘플라후타 볼차일레(Plachutta Wollzeile)’ 본점에서 황실 소고기 수육 ‘타펠슈피츠’와 ‘비너 슈니첼’ 만찬 (1~2달 전 <a href=\"https://www.plachutta.at/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">plachutta.at 예약 ↗</a> 필수)" }
+          { time: "19:00~21:30", act: `🍽️ [빈 대표 맛집 디너] ‘${gmap('플라후타 볼차일레(Plachutta Wollzeile)', 'Plachutta Wollzeile Vienna')}’ 본점에서 황실 소고기 수육 ‘타펠슈피츠’와 ‘비너 슈니첼’ 만찬 (1~2달 전 <a href="https://www.plachutta.at/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">plachutta.at 예약 ↗</a> 필수)` }
         ],
         check: "<a href=\"https://www.ddsg-blue-danube.at/en/wachau-cruises/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline font-bold\">ÖBB 바하우 콤비 티켓(Wachau-Ticket ↗</a>: 왕복 기차 + DDSG 유람선 + 멜크 수도원, 1인 €88.00) 사전 구매 추천. 09:00 멜크 첫 입장을 맞추면 11:00 배편을 놓치지 않습니다."
       },
@@ -1722,8 +1723,8 @@
         timeline: [
           { time: "08:30~09:30", act: "🚐 빈 중앙역 <a href=\"https://www.sixt.com/car-rental/austria/vienna/vienna-main-train-station/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Sixt 빈 중앙역점 ↗</a> 9인승 밴 픽업 (실조회: <b>Mercedes-Benz Vito Tourer WVAR 9인승/캐리어6 오토 · 완전자차·무제한주행·무료취소 €907.22</b> · 잘츠부르크 Centre/RadissonBlu 편도 반납 · 운전자 2명 등록)" },
           { time: "09:30~12:00", act: "빈 → 아드몬트 드라이브 (약 2시간 30분 · 휴게소 1회 포함)" },
-          { time: "12:00~14:30", act: "세계 최대 바로크 도서관 ‘아드몬트 수도원’(<a href=\"https://www.stiftadmont.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">stiftadmont.at 안내 ↗</a>) 여유 관람(1시간) & ‘슈티프츠켈러 아드몬트’ 또는 평점 1위 ‘데어 캄퍼(★4.7)’ 점심(1시간 15분)" },
-          { time: "14:30~15:30", act: "아드몬트 → 슐라트밍(Schladming) 드라이브 이동 (약 50분, 총 288km)" },
+          { time: "12:00~14:30", act: `세계 최대 바로크 도서관 ‘${gmap('아드몬트 수도원', 'Stift Admont Austria')}’(<a href="https://www.stiftadmont.at/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">stiftadmont.at 안내 ↗</a>) 여유 관람(1시간) & ‘슈티프츠켈러 아드몬트’ 또는 평점 1위 ‘데어 캄퍼(★4.7)’ 점심(1시간 15분)` },
+          { time: "14:30~15:30", act: `아드몬트 → ${gmap('슐라트밍(Schladming)', 'Schladming Austria')} 드라이브 이동 (약 50분, 총 288km)` },
           { time: "15:30~16:45", act: "🛒 슐라트밍 대형 마트(BILLA PLUS / INTERSPAR) 장보기 — BBQ 고기(등심·목살·소시지)·맥주·아침 + <b>내일 D8 도시락용 빵·햄·치즈·과일·즉석 컵수프</b>" },
           { time: "17:00~20:30", act: "해 지기 전(일몰 ~18:35) 해발 1,200m 산속 샬레(Mountain Hideaway) 안전 체크인 → 🍖 웨버 그릴 BBQ & 사우나·온수욕조 휴식" }
         ],
@@ -1735,10 +1736,10 @@
         transport: "🚐 9인승 밴 (약 45~50km) · 🚡 다흐슈타인 케이블카", trek: "쉬움~보통 (빙하 전망대 + 질버카르클람 협곡 숲길 4km)", dinner: "🛒 토요일 18시 전 마트 장보기 & 별채 BBQ",
         meals: { b: "숙소 조식", l: "🥪 [도시락 #3] 샬레 준비 샌드위치·과일 & 보온병 뜨거운 커피·컵수프 (람자우 남벽 피크닉 · 대안: 튀를반트휘테)", d: "🛒 별채 BBQ 파티 & 오스트리아 와인·맥주" },
         timeline: [
-          { time: "08:45~09:20", act: "숙소 출발 → 다흐슈타인 빙하 케이블카 승강장(Türlwandhütte) 드라이브 이동 (Sommercard로 유료도로·케이블카 1회 무료!)" },
+          { time: "08:45~09:20", act: `숙소 출발 → ${gmap('다흐슈타인 빙하 케이블카 승강장(Türlwandhütte)', 'Dachstein Gletscherbahn Tuerlwandhuette')} 드라이브 이동 (Sommercard로 유료도로·케이블카 1회 무료!)` },
           { time: "09:30~12:30", act: "🚡 [핵심 하이라이트] 해발 2,700m 다흐슈타인 빙하(<a href=\"https://www.derdachstein.at/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">derdachstein.at 곤돌라 시간 예약 ↗</a>) 등정 — 스카이워크, 알프스 출렁다리, ‘허공의 계단’, 얼음궁전 관람" },
           { time: "12:45~13:45", act: "🥪 [도시락 피크닉] 케이블카 하산 후 람자우 고원 전망 벤치에서 샌드위치·과일 & 보온병 뜨거운 커피·컵수프! (식당 대기 1시간 절약 → 협곡·마트 여유 확보 · 추우면 튀를반트휘테 실내 선택 가능)" },
-          { time: "14:00~16:00", act: "🥾 [협곡 트레킹] 깎아지른 폭포 계곡을 나무 데크로 걷는 ‘질버카르클람(Silberkarklamm)’ 협곡 순환 산책(약 4km)" },
+          { time: "14:00~16:00", act: `🥾 [협곡 트레킹] 깎아지른 폭포 계곡을 나무 데크로 걷는 ‘${gmap('질버카르클람(Silberkarklamm)', 'Silberkarklamm Ramsau am Dachstein')}’ 협곡 순환 산책(약 4km)` },
           { time: "16:30~17:40", act: "⚠️ [필수 마감 주의] <b>오스트리아 토요일 마트 18:00 마감 전</b> BILLA PLUS/INTERSPAR에서 내일(일요일 휴무) 저녁 + <b>D9 그로스글로크너 도시락 재료</b> 필수 장보기 완료! → 별채 BBQ" }
         ],
         check: "⚠️ 토요일 마트 18:00 마감 엄수! 다흐슈타인 케이블카는 Sommercard 보유자도 <a href=\"https://www.derdachstein.at/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline font-bold\">derdachstein.at 공식 홈페이지 ↗</a> 시간 지정 사전 예약 필수입니다."
@@ -1750,9 +1751,9 @@
         meals: { b: "숙소 조식", l: "🥪 [도시락 #4] 빙하 전망대 피크닉 (전날 준비한 샌드위치·보온병 뜨거운 커피·컵수프 · 대안: 파노라마 레스토랑/발라크하우스)", d: "🛒 슐라트밍 숙소 복귀 만찬 (1안 · 전원 반주) / 대안: 첼암제 ‘Steinerwirt 1493’ 이른 저녁" },
         timeline: [
           { time: "08:30~10:45", act: "슐라트밍 숙소 출발 → 브루크(Bruck) 경유 ‘그로스글로크너 고산도로(2,571m)’(<a href=\"https://www.grossglockner.at/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">grossglockner.at 실시간 도로·웹캠 ↗</a>) 드라이브 진입 (€43/차량 · <b>운전자 2인 교대</b> 강력 권장!)" },
-          { time: "10:45~13:30", act: "🏔️ [핵심 하이라이트 & 빙하 피크닉] 카이저 프란츠 요제프 전망대(2,369m) 도착 — 3,798m 만년설과 <b>파스테르체 빙하(Pasterze)</b> 조망 + 평탄한 ‘감스그루벤베크’ 터널 산책 + 🥪 빙하 뷰 도시락·뜨거운 커피 피크닉 (식당 대기 1시간 절약!)" },
+          { time: "10:45~13:30", act: `🏔️ [핵심 하이라이트 & 빙하 피크닉] ${gmap('카이저 프란츠 요제프 전망대(2,369m)', 'Kaiser Franz Josefs Hoehe Austria')} 도착 — 3,798m 만년설과 <b>파스테르체 빙하(Pasterze)</b> 조망 + 평탄한 ‘감스그루벤베크’ 터널 산책 + 🥪 빙하 뷰 도시락·뜨거운 커피 피크닉 (식당 대기 1시간 절약!)` },
           { time: "13:30~14:45", act: "그로스글로크너 하산 드라이브 → 첼암제(Zell am See) 이동" },
-          { time: "14:45~16:15", act: "🥾 [슬림 호반 산책] <b>첼암제(Zell am See)</b> 호수 마을 가벼운 산책 & 호반 따뜻한 커피 타임 (야간 운전 방지를 위해 1.5시간으로 컴팩트하게! · 일요일 영업 식당 대안: <a href=\"https://www.steinerwirt.com/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Steinerwirt 1493 ↗</a>)" },
+          { time: "14:45~16:15", act: `🥾 [슬림 호반 산책] <b>${gmap('첼암제(Zell am See)', 'Zell am See Austria')}</b> 호수 마을 가벼운 산책 & 호반 따뜻한 커피 타임 (야간 운전 방지를 위해 1.5시간으로 컴팩트하게! · 일요일 영업 식당 대안: <a href="https://www.steinerwirt.com/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">Steinerwirt 1493 ↗</a>)` },
           { time: "16:30~17:50", act: "첼암제 출발 → <b>해 지기 전(일몰 ~18:30) 슐라트밍 샬레 안전 복귀</b>(1h 20m, 85km) 후 🍷 전날 장본 식재료로 숙소 만찬(전원 반주!) & 사우나 피로 회복" }
         ],
         check: "💡 빙하 전망대 도시락 + 첼암제 1.5시간 조정으로 어두워지기 전 산속 샬레에 안전 복귀합니다! 출발 전 <a href=\"https://www.grossglockner.at/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline font-bold\">grossglockner.at ↗</a>에서 도로 개방 및 기상 웹캠 확인 필수."
@@ -1763,11 +1764,11 @@
         transport: "🚐 9인승 밴 (약 50km) · 🚡 플라나이 곤돌라 (택1 시)", trek: "쉬움 (보덴제 평지 3km + 오후 1곳 선택 · 진짜 피로 회복일!)", dinner: "🍽️ 슐라트밍 전통 슈타이어마르크 고별 만찬",
         meals: { b: "숙소 조식", l: "보덴제 호반 산장 ‘포렐렌호프(Forellenhof)’ 1급수 송어구이 (핵심 맛집 유지!)", d: "🍽️ 1순위: ‘디 란트알름(Die Landalm)’ (대형 주차·월요일 영업) / 2순위: 숙소 동네 ‘헤르샤프츠타베르네’ / 대안: ‘nōa Schladming’" },
         timeline: [
-          { time: "09:30~11:30", act: "🥾 [여유 기상 & 평지 산책] ‘슈타이어리셔 보덴제(Steirischer Bodensee)’ 평지 둘레길(3km) 산책 & 상단 폭포 조망" },
-          { time: "11:30~13:00", act: "🍽️ 호반 산장 ‘포렐렌호프(Forellenhof)’(<a href=\"http://www.forellenhof-bodensee.at/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">forellenhof-bodensee.at ↗</a> · +43 3686 20054) 이른 점심 (10월 말까지 무휴 09:00~19:00 · 자체 1급수 양어장 송어구이 Forelle Müllerin·곤들매기 Saibling — 11:30 입장 시 호수 테라스 선점!)" },
-          { time: "13:30~15:30", act: "🎯 [체력 맞춤 택1 — 무리 방지!] ① <b>플라나이(Planai, 1,906m) 곤돌라</b>(<a href=\"https://www.planai.at/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">planai.at 운행 확인 ↗</a> · Sommercard 무료·걷기 최소·16:30 막차 전 여유 하산, 강력 추천!) 또는 ② <b>리자흐 폭포(140m) 계곡 출렁다리</b>(5km, 트레킹 선호 시) 중 <b>1곳만 선택!</b>" },
+          { time: "09:30~11:30", act: `🥾 [여유 기상 & 평지 산책] ‘${gmap('슈타이어리셔 보덴제(Steirischer Bodensee)', 'Steirischer Bodensee Austria')}’ 평지 둘레길(3km) 산책 & 상단 폭포 조망` },
+          { time: "11:30~13:00", act: `🍽️ 호반 산장 ‘${gmap('포렐렌호프(Forellenhof)', 'Forellenhof Steirischer Bodensee')}’(<a href="http://www.forellenhof-bodensee.at/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">forellenhof-bodensee.at ↗</a> · +43 3686 20054) 이른 점심 (10월 말까지 무휴 09:00~19:00 · 자체 1급수 양어장 송어구이 Forelle Müllerin·곤들매기 Saibling — 11:30 입장 시 호수 테라스 선점!)` },
+          { time: "13:30~15:30", act: `🎯 [체력 맞춤 택1 — 무리 방지!] ① <b>${gmap('플라나이(Planai, 1,906m) 곤돌라', 'Planai Bahn Schladming')}</b>(<a href="https://www.planai.at/en" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">planai.at 운행 확인 ↗</a> · Sommercard 무료·걷기 최소·16:30 막차 전 여유 하산, 강력 추천!) 또는 ② <b>${gmap('리자흐 폭포(140m)', 'Riesachwasserfall Schladming')} 계곡 출렁다리</b>(5km, 트레킹 선호 시) 중 <b>1곳만 선택!</b>` },
           { time: "15:45~18:00", act: "🧖‍♂️ [진짜 피로 회복 타임] 샬레 복귀 후 전용 사우나 & 야외 장작 온수욕조에서 반나절 꿀휴식 (어제 255km 운전 피로 완전 해소!)" },
-          { time: "18:30~21:00", act: "🍽️ [알프스 고별 만찬] 1순위: ‘디 란트알름(Die Landalm)’(<a href=\"https://www.landalm.at/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">landalm.at ↗</a> · <a href=\"mailto:office@landalm.at\" class=\"text-blue-600 font-bold underline\">office@landalm.at</a> · +43 3687 61573) / 2순위: 샬레 동네 ‘헤르샤프츠타베르네’(<a href=\"https://www.herrschaftstaverne.at/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">herrschaftstaverne.at ↗</a> · <a href=\"mailto:info@herrschaftstaverne.at\" class=\"text-blue-600 font-bold underline\">info@herrschaftstaverne.at</a> · +43 3686 2392-0) / 대안: ‘nōa Schladming’ + 내일 반납 대비 주유 확인" }
+          { time: "18:30~21:00", act: `🍽️ [알프스 고별 만찬] 1순위: ‘${gmap('디 란트알름(Die Landalm)', 'Die Landalm Schladming')}’(<a href="https://www.landalm.at/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">landalm.at ↗</a> · <a href="mailto:office@landalm.at" class="text-blue-600 font-bold underline">office@landalm.at</a> · +43 3687 61573) / 2순위: 샬레 동네 ‘${gmap('헤르샤프츠타베르네', 'Herrschaftstaverne Haus im Ennstal')}’(<a href="https://www.herrschaftstaverne.at/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">herrschaftstaverne.at ↗</a> · <a href="mailto:info@herrschaftstaverne.at" class="text-blue-600 font-bold underline">info@herrschaftstaverne.at</a> · +43 3686 2392-0) / 대안: ‘nōa Schladming’ + 내일 반납 대비 주유 확인` }
         ],
         check: "어제(D9) 255km 장거리 운전 피로를 확실히 풀기 위해 오후 코스를 ‘플라나이 곤돌라 vs 리자흐 폭포’ 중 택1로 다이어트하고 샬레 사우나 휴식을 확보했습니다."
       },
@@ -1778,8 +1779,8 @@
         meals: { b: "슐라트밍 숙소 조식", l: "1순위: 뮌헨 빅투알리엔 시장 비어가든(레버케제·소시지·생맥주 · 유지!) / 옵션: 슈나이더 브로이하우스", d: "숙소 만찬 (바이에른 화이트 소시지·구이용 고기·생맥주)" },
         timeline: [
           { time: "08:45~10:30", act: "슐라트밍 체크아웃 → 주유 → 잘츠부르크 Sixt 지점(Salzburg Centre/RadissonBlu 또는 중앙역 · 일행 4명+짐은 중앙역 먼저 하차 시 편리!) 9인승 밴 국내 편도 반납 (약 1시간 15분, 90km · 픽업 시각에 맞춰 09:30~10:00 전 반납)" },
-          { time: "11:30~13:05", act: "🚆 잘츠부르크 중앙역 → 뮌헨 중앙역(München Hbf) 직통 기차 이동 (<a href=\"https://www.oebb.at/en/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">ÖBB ↗</a> / <a href=\"https://int.bahn.de/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">DB 독일철도 ↗</a> 약 1시간 30분 · 넉넉한 환승으로 스트레스 제로)" },
-          { time: "13:20~15:15", act: "🍽️ [D11 점심] 숙소 짐 보관 후 마리엔 광장(신시청사 인형시계) & <b>빅투알리엔 시장(Viktualienmarkt)</b> 야외 비어가든 점심(레버케제·브라트부어스트·프레첼 + 뮌헨 첫 생맥주 · 우천 시 대안: <a href=\"https://www.schneider-brauhaus.de/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Schneider Bräuhaus ↗</a>)" },
+          { time: "11:30~13:05", act: `🚆 ${gmap('잘츠부르크 중앙역', 'Salzburg Hauptbahnhof')} → ${gmap('뮌헨 중앙역(München Hbf)', 'Muenchen Hauptbahnhof')} 직통 기차 이동 (<a href="https://www.oebb.at/en/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">ÖBB ↗</a> / <a href="https://int.bahn.de/en" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">DB 독일철도 ↗</a> 약 1시간 30분 · 넉넉한 환승으로 스트레스 제로)` },
+          { time: "13:20~15:15", act: `🍽️ [D11 점심] 숙소 짐 보관 후 ${gmap('마리엔 광장', 'Marienplatz Munich')}(신시청사 인형시계) & <b>${gmap('빅투알리엔 시장(Viktualienmarkt)', 'Viktualienmarkt Munich')}</b> 야외 비어가든 점심(레버케제·브라트부어스트·프레첼 + 뮌헨 첫 생맥주 · 우천 시 대안: <a href="https://www.schneider-brauhaus.de/en" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">Schneider Bräuhaus ↗</a>)` },
           { time: "15:30~17:30", act: "🛒 숙소 체크인·휴식 후 REWE/중앙역 EDEKA 장보기(저녁 2회+아침 3회 + <b>D12·D13 퓌센·가르미슈 도시락용 빵·햄·치즈·과일</b>) — 아우구스티너 헬레스·테게른제어 헬·뉘른베르거 소시지·바이스부어스트·달콤 머스터드·목살 스테이크·오바츠다·달마이어 커피" },
           { time: "18:30~21:00", act: "숙소 저녁 식사 및 바이에른 맥주 한잔 (+ 내일 D12 09:00 출발 대비 전날 밤 샌드위치 사전 준비!)" }
         ],
@@ -1791,10 +1792,10 @@
         transport: "🚆 바이에른 티켓 기차 (평일 09:00~) + 🚌 셔틀·73/78번 버스", trek: "쉬움 (알프제 호수 둘레길 5km, 약 1시간 40분, 평지 숲길)", dinner: "🛒 숙소 만찬",
         meals: { b: "숙소 조식 (빵·계란·커피)", l: "🥪 [도시락 #5] 알프제 호숫가 피크닉 (전날 준비한 샌드위치·과일·보온병 커피 · 대안: 알펜로제 암 제 / Reith-Alpe)", d: "숙소 만찬 (스테이크·소시지·바이에른 와인/맥주)" },
         timeline: [
-          { time: "09:00~11:05", act: "🚆 뮌헨 중앙역(Hbf) 출발 → 퓌센(Füssen)역 기차 이동 (평일 <a href=\"https://int.bahn.de/en/offers/regional/regional-day-ticket-bavaria\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">바이에른 티켓 ↗</a> 5인 1장 €74, 09:00 정각 개시 · 뮌헨 숙소 욕실 1개 고려해 전날 밤 도시락 완성 필수!)" },
-          { time: "11:10~11:30", act: "퓌센역 앞 73/78번 버스 탑승 → 호엔슈반가우(성 아래 마을) 이동 (바이에른 티켓 무료)" },
-          { time: "11:45~14:00", act: "셔틀버스로 마리엔 다리(Marienbrücke) 인생샷 촬영 후 노이슈반슈타인성 내부 가이드 투어 (<a href=\"https://www.hohenschwangau.de/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">공식 티켓센터 예매 ↗</a> · 12:30~13:00 타임 사전 예약)" },
-          { time: "14:00~14:45", act: "🥪 [도시락 피크닉] 에메랄드빛 알프제(Alpsee) 호숫가 벤치에서 샌드위치·과일 & 보온병 커피! (식당 이동·대기 1시간 절약 → 여유 트레킹 및 17시 기차 연결 가능!)" },
+          { time: "09:00~11:05", act: `🚆 뮌헨 중앙역(Hbf) 출발 → ${gmap('퓌센(Füssen)역', 'Fuessen Bahnhof Germany')} 기차 이동 (평일 <a href="https://int.bahn.de/en/offers/regional/regional-day-ticket-bavaria" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">바이에른 티켓 ↗</a> 5인 1장 €74, 09:00 정각 개시 · 뮌헨 숙소 욕실 1개 고려해 전날 밤 도시락 완성 필수!)` },
+          { time: "11:10~11:30", act: `퓌센역 앞 73/78번 버스 탑승 → ${gmap('호엔슈반가우', 'Hohenschwangau Germany')}(성 아래 마을) 이동 (바이에른 티켓 무료)` },
+          { time: "11:45~14:00", act: `셔틀버스로 ${gmap('마리엔 다리(Marienbrücke)', 'Marienbruecke Schwangau')} 인생샷 촬영 후 ${gmap('노이슈반슈타인성', 'Neuschwanstein Castle Germany')} 내부 가이드 투어 (<a href="https://www.hohenschwangau.de/en" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">공식 티켓센터 예매 ↗</a> · 12:30~13:00 타임 사전 예약)` },
+          { time: "14:00~14:45", act: `🥪 [도시락 피크닉] 에메랄드빛 ${gmap('알프제(Alpsee)', 'Alpsee Hohenschwangau')} 호숫가 벤치에서 샌드위치·과일 & 보온병 커피! (식당 이동·대기 1시간 절약 → 여유 트레킹 및 17시 기차 연결 가능!)` },
           { time: "14:45~16:25", act: "🥾 [트레킹] 알프제(Alpsee) 호수 일주 둘레길(약 5km, 평지 숲길) 여유 산책" },
           { time: "16:35~19:05", act: "🚌 73/78번 버스로 퓌센역 복귀(20분) → 17:05 기차 탑승(여유 시 18:05 기차 → 20:05 뮌헨 도착) 후 숙소 저녁 식사 (+ D13 도시락 준비)" }
         ],
@@ -1806,12 +1807,12 @@
         transport: "🚆 기차 (바이에른 티켓 · 평일 09:00~)", trek: "보통 (협곡+그라세크 숲길 순환 7km, 약 3시간 · 피곤 시 케이블카 하산)", dinner: "🍽️ 뮌헨 고별 만찬 (아우구스티너 켈러 / 슈파텐하우스)",
         meals: { b: "숙소 조식", l: "🥪 [도시락 #6] 그라세크 언덕 파노라마 피크닉 (샌드위치·보온병 커피 + 카이저슈마른 알름 맥주/디저트 쉐어 옵션)", d: "🍽️ 아우구스티너 켈러(오크통 생맥주+학센) 또는 슈파텐하우스" },
         timeline: [
-          { time: "09:00~10:25", act: "🚆 뮌헨 중앙역 출발 → 가르미슈파르텐키르헨(Garmisch-Partenkirchen) 기차 이동 (<a href=\"https://int.bahn.de/en/offers/regional/regional-day-ticket-bavaria\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">바이에른 티켓 ↗</a> 5인 1장 €74)" },
-          { time: "10:30~11:00", act: "역 앞 시내버스(1·2번)로 올림픽 스키점프대(Skistadion) 입구 이동 후 협곡 매표소까지 평지 산책(20분)" },
-          { time: "11:00~14:15", act: "🥾 [트레킹 & 도시락 피크닉] 파르트나흐 협곡(<a href=\"https://www.partnachklamm.de/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">partnachklamm.de 안내 ↗</a>) 기암괴석 폭포 터널 통과 → 그라세크 언덕 파노라마 전망대에서 🥪 샌드위치·보온병 커피 피크닉 (원하면 ‘카이저슈마른 알름’ <a href=\"https://www.kaiserschmarrn-alm.de/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">kaiserschmarrn-alm.de ↗</a>에서 생맥주·카이저슈마른 1접시만 쉐어!) → 숲길 하산 (※ 체력 안배 시 <a href=\"https://www.das-graseck.de/en\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Graseckbahn 케이블카 ↗</a> 하산 권장)" },
-          { time: "14:30~15:45", act: "가르미슈 파르텐키르헨 벽화 마을(루트비히 거리) 여유 산책 & 카페 휴식 (※ 아이브제 호수는 왕복 1.5시간+ 소요되어 과감히 제외 — 막판 피로 방지!)" },
+          { time: "09:00~10:25", act: `🚆 뮌헨 중앙역 출발 → ${gmap('가르미슈파르텐키르헨(Garmisch-Partenkirchen)', 'Garmisch-Partenkirchen Bahnhof')} 기차 이동 (<a href="https://int.bahn.de/en/offers/regional/regional-day-ticket-bavaria" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">바이에른 티켓 ↗</a> 5인 1장 €74)` },
+          { time: "10:30~11:00", act: `역 앞 시내버스(1·2번)로 ${gmap('올림픽 스키점프대(Skistadion)', 'Olympia Skistadion Garmisch-Partenkirchen')} 입구 이동 후 협곡 매표소까지 평지 산책(20분)` },
+          { time: "11:00~14:15", act: `🥾 [트레킹 & 도시락 피크닉] ${gmap('파르트나흐 협곡', 'Partnachklamm Garmisch-Partenkirchen')}(<a href="https://www.partnachklamm.de/en" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">partnachklamm.de 안내 ↗</a>) 기암괴석 폭포 터널 통과 → 그라세크 언덕 파노라마 전망대에서 🥪 샌드위치·보온병 커피 피크닉 (원하면 ‘카이저슈마른 알름’ <a href="https://www.kaiserschmarrn-alm.de/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">kaiserschmarrn-alm.de ↗</a>에서 생맥주·카이저슈마른 1접시만 쉐어!) → 숲길 하산 (※ 체력 안배 시 <a href="https://www.das-graseck.de/en" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">Graseckbahn 케이블카 ↗</a> 하산 권장)` },
+          { time: "14:30~15:45", act: `가르미슈 파르텐키르헨 벽화 마을(${gmap('루트비히 거리', 'Ludwigstrasse Garmisch-Partenkirchen')}) 여유 산책 & 카페 휴식 (※ 아이브제 호수는 왕복 1.5시간+ 소요되어 과감히 제외 — 막판 피로 방지!)` },
           { time: "16:00~17:30", act: "🚆 가르미슈 → 뮌헨 조기 복귀 후 숙소 샤워·휴식 (1.5시간 여유!)" },
-          { time: "19:00~21:30", act: "🍽️ [14일 고별 만찬 피날레] 아우구스티너 켈러(<a href=\"https://www.augustinerkeller.de/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">augustinerkeller.de 온라인 예약 ↗</a>)에서 오크통 생맥주(Edelstoff vom Holzfass)와 겉바속촉 슈바인스학세 만찬 (2순위: <a href=\"https://www.kuffler.de/de/restaurant/spatenhaus/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">슈파텐하우스 예약 ↗</a>)" }
+          { time: "19:00~21:30", act: `🍽️ [14일 고별 만찬 피날레] ${gmap('아우구스티너 켈러', 'Augustiner-Keller Munich')}(<a href="https://www.augustinerkeller.de/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">augustinerkeller.de 온라인 예약 ↗</a>)에서 오크통 생맥주(Edelstoff vom Holzfass)와 겉바속촉 슈바인스학세 만찬 (2순위: <a href="https://www.kuffler.de/de/restaurant/spatenhaus/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">슈파텐하우스 예약 ↗</a>)` }
         ],
         check: "파르트나흐 협곡은 방수 바람막이·미끄럼 방지 트레킹화 필수! 아이브제를 빼고 16시 조기 복귀해 고별 만찬 컨디션을 최상으로 유지합니다."
       },
@@ -1822,10 +1823,10 @@
         meals: { b: "숙소 조식 (남은 식재료 정리)", l: "구시가지 브런치 또는 뮌헨 공항 라운지", d: "LH718 기내식" },
         timeline: [
           { time: "09:00~09:20", act: "숙소 체크아웃 후 뮌헨 중앙역 짐 보관(<a href=\"https://bounce.com/s?query=Munich%20Central%20Station\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Bounce 예약 ↗</a> / <a href=\"https://radicalstorage.com/storage-list/munich\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">Radical Storage ↗</a> / Bavarian Lockers · 캐리어 2~3kg 공간 여유 확보! ※ 싱가포르 친구 SQ327 12:00편 이용 시 08:45 먼저 공항 출발)" },
-          { time: "09:20~11:30", act: "🛍️ [마리엔 광장 도보 5분 쇼핑 코스] ① <b>약국(Apotheke · 08:30~)</b> 오쏘몰 이뮨(분말형 추천)·아르니카/관절크림 ② <b>dm(08:00~)</b> 발포비타민·도펠헤르츠·카밀·아요나 ③ <b>달마이어 본점(09:30~ · <a href=\"https://www.dallmayr.com/de/delikatessenhaus/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">dallmayr.com ↗</a>)</b> 프로도모 틴케이스·홍차·프랄린 초콜릿 ④ <b>WMF/Zwilling(09:30~)</b> 과도·주방가위·감자칼 (※ 마트 커피·튜브 머스터드·하리보는 전날 미리 패킹 권장!)" },
+          { time: "09:20~11:30", act: `🛍️ [${gmap('마리엔 광장', 'Marienplatz Munich')} 도보 5분 쇼핑 코스] ① <b>약국(Apotheke · 08:30~)</b> 오쏘몰 이뮨(분말형 추천)·아르니카/관절크림 ② <b>dm(08:00~)</b> 발포비타민·도펠헤르츠·카밀·아요나 ③ <b>${gmap('달마이어 본점', 'Dallmayr Delikatessenhaus Munich')}(09:30~ · <a href="https://www.dallmayr.com/de/delikatessenhaus/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">dallmayr.com ↗</a>)</b> 프로도모 틴케이스·홍차·프랄린 초콜릿 ④ <b>WMF/Zwilling(09:30~)</b> 과도·주방가위·감자칼 (※ 마트 커피·튜브 머스터드·하리보는 전날 미리 패킹 권장!)` },
           { time: "11:30~12:15", act: "중앙역 짐 픽업 & 위탁 캐리어 최종 패킹 (칼·가위·100ml 초과 액체/크림·머스터드·오쏘몰 액상형은 반드시 위탁수하물로!)" },
-          { time: "12:15~13:05", act: "뮌헨 중앙역/동역에서 S1 또는 S8 공항철도(<a href=\"https://www.mvv-muenchen.de/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-blue-600 font-bold underline\">MVV Airport-City-Day-Ticket 5인 그룹권 €32.60 ↗</a>)로 뮌헨 국제공항(MUC T2) 이동 (약 40분)" },
-          { time: "13:15~15:55", act: "출국 수속·택스리펀(단일 매장 €50↑ 여권 지참)·면세점(모젤 리슬링 와인·Slyrs 위스키) 후 ✈️ [LH718] 15:55 직항 출발 → 10/9(토) 09:55 인천공항 도착!" }
+          { time: "12:15~13:05", act: `뮌헨 중앙역/동역에서 S1 또는 S8 공항철도(<a href="https://www.mvv-muenchen.de/" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-bold underline">MVV Airport-City-Day-Ticket 5인 그룹권 €32.60 ↗</a>)로 ${gmap('뮌헨 국제공항(MUC T2)', 'Munich Airport Terminal 2')} 이동 (약 40분)` },
+          { time: "13:15~15:55", act: `출국 수속·택스리펀(단일 매장 €50↑ 여권 지참)·면세점(모젤 리슬링 와인·Slyrs 위스키) 및 ${gmap('에어브로이 본점', 'Airbraeu Munich Airport')} 마지막 한 잔 후 ✈️ [LH718] 15:55 직항 출발 → 10/9(토) 09:55 인천공항 도착!` }
         ],
         check: "🛍️ 독일 택스리펀은 단일 매장 €50 이상(여권 실물 지참)부터 가능! 상세 품목·가격표는 ‘📚 여행 상식’ 탭 하단 쇼핑 가이드를 참고하세요. ✈️ 귀국 후 10/11(월) 대체공휴일까지 2.5일 휴식!"
       }
