@@ -1128,73 +1128,212 @@
           </div>
         </div>
 
-        <!-- Prague Alternative Accommodations (2+ Baths / 5+ Beds Upgrade Options) -->
-        <div class="mt-4 rounded-2xl border border-amber-200 bg-white p-4 space-y-3 text-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <!-- 4-City Alternative Accommodations (2+ Baths / 5+ Beds Upgrade Board) -->
+        <div id="stay-alt-board" class="mt-4 rounded-2xl border border-amber-200 bg-white p-4 space-y-3 text-xs">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-2.5 border-b border-slate-200">
             <div>
-              <h4 class="text-sm font-extrabold text-slate-900">🔄 프라하 4박 대안 숙소 비교 <span class="font-normal text-slate-500">(욕실 2개+ · 독립침대/각방 업그레이드 · 2027.09.24~28 실조회)</span></h4>
-              <p class="text-[11px] text-slate-500">현행 1안(SOHO #B304 · 70㎡ · 침대4 · 욕실1 · €1,160)의 욕실·침대 병목이 부담될 경우 <b>1인 4박 +€34~€72</b> 추가로 업그레이드 가능한 검증 대안입니다. (1€=1,550원 환산 · 현장 도시세 €40 동일 별도)</p>
+              <h4 class="text-sm font-extrabold text-slate-900">🔄 4개 도시 대안 숙소 비교 <span class="font-normal text-slate-500">(전 지역 욕실 2개+ · 침대 5개+ 실조회 · 1€=1,550원)</span></h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">🏆 <b>풀업그레이드 조합(프라하 Mystic 5 + 빈 Hallo Vienna + 슐라트밍 슈티글러호프 + 뮌헨 Suite No.9):</b> 14박 총 <b>€4,719</b> (1인 €944 · 현행 €4,589 대비 <b>1인 +€26</b>로 전 지역 욕실 2+·독립침대 해결!)</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button type="button" onclick="switchStayAlt('prague')" data-scity="prague" class="stay-alt-btn active-tab px-2.5 py-1 rounded-xl font-bold transition">🇨🇿 프라하 (5)</button>
+              <button type="button" onclick="switchStayAlt('vienna')" data-scity="vienna" class="stay-alt-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-2.5 py-1 rounded-xl font-bold transition">🇦🇹 빈 (2)</button>
+              <button type="button" onclick="switchStayAlt('alps')" data-scity="alps" class="stay-alt-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-2.5 py-1 rounded-xl font-bold transition">🏔️ 슐라트밍 (3)</button>
+              <button type="button" onclick="switchStayAlt('munich')" data-scity="munich" class="stay-alt-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-2.5 py-1 rounded-xl font-bold transition">🇩🇪 뮌헨 (3)</button>
             </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Alt 1 -->
+
+          <!-- 1. Prague Alternatives -->
+          <div id="stay-alt-prague" class="stay-alt-panel grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-emerald-300 bg-emerald-50/40 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px]">⭐ 외곽 가성비 1등 · -€137</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,023 <span class="text-[10px] font-normal text-slate-500">(+도시세 €40 · 1인 -€27)</span></span>
+                </div>
+                <div class="font-extrabold text-slate-900">Mystic 5 - Three-bedroom apartment (128㎡)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.71 (후기 84 · 슈퍼호스트)</b> · <b>128㎡ · 침실 3 / 침대 6 / 욕실 2.5</b>(샤워2+WC2)<br/>• 프라하 2구(댄싱하우스 뒤 · 트램 50m · 구시가지 10분) · <b>엘리베이터 O</b> · 22:15 OK · 27/8/25 무료취소</p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-emerald-200/70">
+                <span class="text-[11px] font-semibold text-emerald-900">💰 현행보다 싸고 128㎡·욕실 2.5!</span>
+                <a href="https://www.airbnb.co.kr/rooms/14485049?adults=5&check_in=2027-09-24&check_out=2027-09-28" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-teal-600 text-white font-bold text-[10px]">외곽 가성비 2등 · 싱글 9개</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,060 <span class="text-[10px] font-normal text-slate-500">(+도시세 €40 · 1인 -€20)</span></span>
+                </div>
+                <div class="font-extrabold text-slate-900">Florentinum Gate 3-Bedrooms, Balcony</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.73 (후기 108 · 슈퍼호스트)</b> · <b>침실 3 / 싱글 침대 9 / 욕실 2.5</b><br/>• 카를린·플로렌츠역 옆(구시가지 5~10분) · <b>엘리베이터·컨시어지 O</b> · 22:15 OK · 27/8/25 무료취소</p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                <span class="text-[11px] font-semibold text-teal-800">🛏️ 전원 싱글침대 + 팔라디움 초근접</span>
+                <a href="https://www.airbnb.co.kr/rooms/40929763?adults=5&check_in=2027-09-24&check_out=2027-09-28" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
             <div class="rounded-xl border border-amber-200 bg-amber-50/30 p-3 flex flex-col justify-between gap-2">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white font-bold text-[10px]">🥇 대안 1 · 5명 1인 1실</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white font-bold text-[10px]">🥇 구시가지 · 5명 1인 1실</span>
                   <span class="font-mono-tech font-extrabold text-slate-900">€1,500 <span class="text-[10px] font-normal text-slate-500">(€375/박 · 1인 +€68)</span></span>
                 </div>
                 <div class="font-extrabold text-slate-900">5Br+2.5Bath Amazing Harry Potter's apt at Old Town</div>
-                <p class="text-slate-600 leading-relaxed">• <b>★4.80 (후기 382 · 슈퍼호스트)</b> · <b>침실 5 / 침대 9 / 욕실 2.5</b> (전원 각방!)<br/>• 프라하 1구 국립극장 1분 · 구시가지·카를교 도보 10분 · <b>대형 엘리베이터 O</b> · 27/8/25 무료취소 <i>(22:15 체크인팀 사전 조율 · 에어컨 X)</i></p>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.80 (후기 382 · 슈퍼호스트)</b> · <b>침실 5 / 침대 9 / 욕실 2.5</b> (전원 각방!)<br/>• 프라하 1구 국립극장 1분 · 구시가지·카를교 도보 10분 · <b>대형 엘리베이터 O</b> · 27/8/25 무료취소</p>
               </div>
               <div class="flex items-center justify-between pt-1.5 border-t border-amber-200/60">
-                <span class="text-[11px] font-semibold text-amber-900">🏆 성인 5명 만족도 1순위</span>
+                <span class="text-[11px] font-semibold text-amber-900">🏆 5명 각방 만족도 최상</span>
                 <a href="https://www.airbnb.co.kr/rooms/21578732?adults=5&check_in=2027-09-24&check_out=2027-09-28" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
               </div>
             </div>
-            <!-- Alt 2 -->
             <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 flex flex-col justify-between gap-2">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px]">🥈 대안 2 · ★5.0 만점·가성비</span>
-                  <span class="font-mono-tech font-extrabold text-slate-900">€1,331 <span class="text-[10px] font-normal text-slate-500">(€333/박 · 1인 +€34)</span></span>
-                </div>
-                <div class="font-extrabold text-slate-900">Luxury 3BR Apartment in historical centre</div>
-                <p class="text-slate-600 leading-relaxed">• <b>★5.00 (후기 48 · 상위 5%)</b> · <b>침실 3 / 침대 6 / 욕실 2.5</b> (전원 독립침대)<br/>• 프라하 1구 말라스트라나(프라하성 뷰·트램 1분) · 에어컨·세탁기 O · 27/8/25 무료취소 <i>(⚠️ 엘리베이터 X·유럽 2층 · 22:15 호스트 조율)</i></p>
-              </div>
-              <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
-                <span class="text-[11px] font-semibold text-emerald-800">✨ 최저 추가비용으로 욕실 2.5</span>
-                <a href="https://www.airbnb.co.kr/rooms/831012391495344356?adults=5&check_in=2027-09-24&check_out=2027-09-28" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
-              </div>
-            </div>
-            <!-- Alt 3 -->
-            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 flex flex-col justify-between gap-2">
-              <div class="space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold text-[10px]">🥉 대안 3 · 구시가지 100m</span>
+                  <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold text-[10px]">구시가지 100m · 24h 리셉션</span>
                   <span class="font-mono-tech font-extrabold text-slate-900">€1,521 <span class="text-[10px] font-normal text-slate-500">(€380/박 · 1인 +€72)</span></span>
                 </div>
                 <div class="font-extrabold text-slate-900">3BR + 2 BATH + PATIO - 100m to Old Town Square</div>
-                <p class="text-slate-600 leading-relaxed">• <b>★4.83 (후기 173)</b> · <b>침실 3 / 침대 5 / 욕실 2</b> (킹2·퀸1·소파2) + 전용 파티오<br/>• <b>구시가지 광장 100m</b> 초핵심 입지 · <b>24시간 리셉션</b>(22:15 체크인 최상) · 27/8/25 무료취소</p>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.83 (후기 173)</b> · <b>침실 3 / 침대 5 / 욕실 2</b> + 전용 파티오<br/>• <b>구시가지 광장 100m</b> 초핵심 입지 · <b>24시간 리셉션</b>(22:15 체크인 최상) · 27/8/25 무료취소</p>
               </div>
               <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
                 <span class="text-[11px] font-semibold text-blue-800">📍 현행 동급 입지 + 24h 리셉션</span>
                 <a href="https://www.airbnb.co.kr/rooms/1201665843388680900?adults=5&check_in=2027-09-24&check_out=2027-09-28" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
               </div>
             </div>
-            <!-- Alt 4 -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 flex flex-col justify-between gap-2 md:col-span-2">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-700 text-white font-bold text-[10px] mr-1.5">말라스트라나 ★5.0 만점</span>
+                  <span class="font-extrabold text-slate-900">Luxury 3BR Apartment in historical centre</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900 ml-2">€1,331 <span class="text-[10px] font-normal text-slate-500">(1인 +€34)</span></span>
+                  <p class="text-slate-600 mt-1">• <b>★5.00 (후기 48 · 상위 5%)</b> · 침실 3 / 침대 6 / 욕실 2.5 · 프라하성 뷰 · 에어컨·세탁기 O <i>(⚠️ 엘리베이터 X·유럽 2층)</i></p>
+                </div>
+                <a href="https://www.airbnb.co.kr/rooms/831012391495344356?adults=5&check_in=2027-09-24&check_out=2027-09-28" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition text-center">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Vienna Alternatives -->
+          <div id="stay-alt-vienna" class="stay-alt-panel hidden grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-emerald-300 bg-emerald-50/40 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px]">⭐ 가성비·5인 각방 · -€163</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€903 <span class="text-[10px] font-normal text-slate-500">(€301/박 · 1인 -€33)</span></span>
+                </div>
+                <div class="font-extrabold text-slate-900">Hallo Vienna Suite Apartment Nr.8 (135㎡)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.76 (후기 67 · 슈퍼호스트)</b> · <b>135㎡ · 침실 5(전원 각방!) / 침대 7 / 욕실 2+화장실 2</b><br/>• U1 케플러플라츠 도보 3분(빈 중앙역 1정거장) · 열쇠보관함 셀프체크인 · 27/8/29 무료취소 <i>(⚠️ 엘리베이터 X·2층)</i></p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-emerald-200/70">
+                <span class="text-[11px] font-semibold text-emerald-900">💰 현행보다 €163 저렴 + 5명 각방!</span>
+                <a href="https://www.airbnb.co.kr/rooms/814527000424066315?adults=5&check_in=2027-09-28&check_out=2027-10-01" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+            <div class="rounded-xl border border-rose-200 bg-rose-50/30 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white font-bold text-[10px]">🏆 최고 평점 · 욕실 3.5</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,148 <span class="text-[10px] font-normal text-slate-500">(€383/박 · 1인 +€16)</span></span>
+                </div>
+                <div class="font-extrabold text-slate-900">조용한 100㎡ 부티크: 방 4개, 욕실 3.5개, 테라스|에어컨</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.91 (후기 490 · 게스트 선호)</b> · <b>100㎡+테라스 · 침실 4 / 싱글 침대 8 / 욕실 3.5</b><br/>• 3구 U3역 7분(시내 12분) · <b>엘리베이터·에어컨·도어록</b> 완비 · 27/8/29 무료취소</p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-rose-200/60">
+                <span class="text-[11px] font-semibold text-rose-900">✨ 1인 +€16로 욕실 3.5+엘리베이터</span>
+                <a href="https://www.airbnb.co.kr/rooms/28901771?adults=5&check_in=2027-09-28&check_out=2027-10-01" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Schladming (Alps) Alternatives -->
+          <div id="stay-alt-alps" class="stay-alt-panel hidden grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="rounded-xl border border-emerald-300 bg-emerald-50/40 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px]">⭐ Sommercard · -€187</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,301</span>
+                </div>
+                <div class="font-extrabold text-slate-900">슈티글러호프 카이블링블릭 2 (121㎡)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★5.0 (후기 4 · 슈퍼호스트)</b> · <b>침실 3 / 침대 5 / 욕실 2+WC</b><br/>• 하우스 임 엔스탈 · <b>Sommercard 포함</b> · 무료주차 · 27/9/26 무료취소</p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-emerald-200/70">
+                <span class="text-[11px] font-semibold text-emerald-900">💰 1인 -€37 + 침대 5</span>
+                <a href="https://www.airbnb.co.kr/rooms/1581213303073049331?adults=5&check_in=2027-10-01&check_out=2027-10-05" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+            <div class="rounded-xl border border-teal-200 bg-teal-50/30 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-teal-600 text-white font-bold text-[10px]">Sommercard + 사우나</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,502</span>
+                </div>
+                <div class="font-extrabold text-slate-900">Penthouse am Sonnenhang (122㎡)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.94 (후기 33)</b> · <b>침실 3 / 침대 5+ / 욕실 2.5</b><br/>• 슐라트밍 시내 도보 10분 · <b>Sommercard·관광세 포함</b> · 전용주차 2대 · 사우나</p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-teal-200/60">
+                <span class="text-[11px] font-semibold text-teal-900">🏡 시내 접근성 + 사우나</span>
+                <a href="https://www.airbnb.co.kr/rooms/21842065?adults=5&check_in=2027-10-01&check_out=2027-10-05" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
             <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 flex flex-col justify-between gap-2">
               <div class="space-y-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-slate-700 text-white font-bold text-[10px]">대안 4 · 욕실 3개·셀프체크인</span>
-                  <span class="font-mono-tech font-extrabold text-slate-900">€1,492 <span class="text-[10px] font-normal text-slate-500">(€373/박 · 1인 +€66)</span></span>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-700 text-white font-bold text-[10px]">250㎡ · 진짜 침대 5</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,081</span>
                 </div>
-                <div class="font-extrabold text-slate-900">NewStylish 4BR/3BA Apt next to WenceslasSquare-LB2</div>
-                <p class="text-slate-600 leading-relaxed">• <b>★4.92 (후기 66 · 슈퍼호스트)</b> · <b>침실 4 / 침대 6 / 욕실 3</b> (12인 식탁)<br/>• 프라하 2구 I.P. Pavlova역 50m · <b>열쇠보관함 셀프체크인</b> · <b>27/9/23까지 무료취소</b> <i>(엘리베이터 X·유럽 1층)</i></p>
+                <div class="font-extrabold text-slate-900">컨트리 하우스 로켓 (Mitterberg)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.98 (후기 274 · 상위 1%)</b> · <b>250㎡ · 침실 4 / 킹3+싱글2 / 욕실 3</b><br/>• BBQ·주차 3대 · 27/9/30 무료취소 <i>(⚠️ Sommercard 미포함)</i></p>
               </div>
               <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
-                <span class="text-[11px] font-semibold text-slate-700">🚿 욕실 3개 · 가장 유연한 취소</span>
-                <a href="https://www.airbnb.co.kr/rooms/1548656113559003840?adults=5&check_in=2027-09-24&check_out=2027-09-28" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+                <span class="text-[11px] font-semibold text-slate-700">🏔️ 공간·평점 끝판왕</span>
+                <a href="https://www.airbnb.co.kr/rooms/7868135?adults=5&check_in=2027-10-01&check_out=2027-10-05" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Munich Alternatives -->
+          <div id="stay-alt-munich" class="stay-alt-panel hidden grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="rounded-xl border border-blue-300 bg-blue-50/40 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold text-[10px]">⭐ 스펙 최강 · 싱글 9+</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,452</span>
+                </div>
+                <div class="font-extrabold text-slate-900">125㎡ Munich Suite No.9 (Perlach)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★5.0 (후기 23 · 슈퍼호스트)</b> · <b>125㎡ · 침실 4 / 10침대 / 욕실 2.5</b><br/>• S반 Perlach 5분(마리엔 15분) · <b>엘리베이터·스마트락</b> <i>(앞동 상가/주간 공사 고지)</i></p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-blue-200/70">
+                <span class="text-[11px] font-semibold text-blue-900">🏆 4BR·싱글 9+·2.5욕실</span>
+                <a href="https://www.airbnb.co.kr/rooms/1707425381452625783?adults=5&check_in=2027-10-05&check_out=2027-10-08" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-slate-700 text-white font-bold text-[10px]">조용한 고급 주거 · 140㎡</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€1,581</span>
+                </div>
+                <div class="font-extrabold text-slate-900">140㎡ Flat South Munich (Baierbrunn)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.96 (후기 102 · 슈퍼호스트)</b> · <b>140㎡+40㎡ 테라스 · 침실 3 / 침대 6 / 욕실 2</b><br/>• S7 직통 25분(마리엔) · 열쇠보관함 · 27/9/5 무료취소</p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                <span class="text-[11px] font-semibold text-slate-700">🌿 한적한 주택가 · ★4.96</span>
+                <a href="https://www.airbnb.co.kr/rooms/1816361?adults=5&check_in=2027-10-05&check_out=2027-10-08" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3 flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white font-bold text-[10px]">시내 가성비 · 욕실 2</span>
+                  <span class="font-mono-tech font-extrabold text-slate-900">€946</span>
+                </div>
+                <div class="font-extrabold text-slate-900">BeckHomes Munich 2BR + Terrace (65㎡)</div>
+                <p class="text-slate-600 leading-relaxed">• <b>★4.83 (후기 42 · 슈퍼호스트)</b> · <b>65㎡ · 침실 2 / 욕실 2</b> <i>(거실 소파베드 활용)</i><br/>• Berg am Laim(시내 10~15분) · 1층 계단 없음 · 27/9/5 무료취소</p>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-slate-200">
+                <span class="text-[11px] font-semibold text-emerald-800">💰 현행 대비 +€111로 욕실 2</span>
+                <a href="https://www.airbnb.co.kr/rooms/1383211148665340661?adults=5&check_in=2027-10-05&check_out=2027-10-08" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold transition">Airbnb 보기 ↗</a>
               </div>
             </div>
           </div>
@@ -2798,6 +2937,21 @@
       });
       document.querySelectorAll(".mart-city-panel").forEach(panel => {
         panel.classList.toggle("hidden", panel.id !== `mart-panel-${city}`);
+      });
+    }
+
+    function switchStayAlt(city) {
+      document.querySelectorAll(".stay-alt-btn").forEach(btn => {
+        if (btn.dataset.scity === city) {
+          btn.classList.add("active-tab");
+          btn.classList.remove("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+        } else {
+          btn.classList.remove("active-tab");
+          btn.classList.add("bg-slate-100", "text-slate-700", "hover:bg-slate-200");
+        }
+      });
+      document.querySelectorAll(".stay-alt-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `stay-alt-${city}`);
       });
     }
 
